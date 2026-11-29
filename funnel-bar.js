@@ -33,12 +33,12 @@
     '.gte-ic .tx{flex:1 1 230px;min-width:200px}.gte-ic b{display:block;font-size:1.05rem;line-height:1.3}.gte-ic small{display:block;margin-top:3px;opacity:.78;font-size:.9rem;line-height:1.45}' +
     '.gte-ic .bt{display:flex;gap:8px;flex-wrap:wrap}.gte-p,.gte-g{border-radius:11px;padding:10px 15px;text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}' +
     '.gte-p{background:#3EE09A;color:#06251A}.gte-g{border:1px solid var(--line-2,rgba(120,140,190,.4));color:var(--fg,inherit)}' +
-    '#gtePill{position:fixed;right:12px;bottom:14px;z-index:60;font:600 13.5px/1.3 system-ui,Segoe UI,Arial,sans-serif;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;transform:translateY(160%);opacity:0}' +
+    '#gtePill{position:fixed;left:14px;bottom:14px;z-index:60;font:600 13.5px/1.3 system-ui,Segoe UI,Arial,sans-serif;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;transform:translateY(160%);opacity:0}' +
     '#gtePill.on{transform:none;opacity:1}#gtePill.off{transform:translateY(160%);opacity:0;pointer-events:none}' +
     '.gte-pill{display:block;border:0;background:none;box-shadow:none;cursor:pointer;padding:6px 2px;font:600 13.5px/1.3 system-ui,Segoe UI,Arial,sans-serif;color:#3EE09A;text-shadow:0 1px 2px rgba(0,0,0,.55),0 0 8px rgba(6,8,14,.5);text-decoration:underline;text-decoration-color:rgba(62,224,154,.5);text-underline-offset:4px;transition:opacity .4s}' +
     '.gte-pill:hover,.gte-pill:focus-visible{opacity:1!important}.gte-pill.mini{opacity:.6}' +
     'html[data-theme="light"] .gte-pill{color:#087A4A;text-shadow:0 1px 2px rgba(255,255,255,.9),0 0 8px rgba(255,255,255,.8);text-decoration-color:rgba(8,122,74,.5)}' +
-    '#gtePill .card{display:none;position:absolute;right:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:rgba(14,19,34,.98);color:#EAF0FF;border:1px solid rgba(170,190,230,.25);box-shadow:0 14px 40px rgba(0,0,0,.4)}' +
+    '#gtePill .card{display:none;position:absolute;left:0;bottom:calc(100% + 10px);width:min(320px,calc(100vw - 24px));padding:14px;border-radius:16px;background:rgba(14,19,34,.98);color:#EAF0FF;border:1px solid rgba(170,190,230,.25);box-shadow:0 14px 40px rgba(0,0,0,.4)}' +
     '#gtePill.open .card{display:block}#gtePill .card b{display:block;font-size:.98rem;margin-bottom:3px}#gtePill .card small{display:block;opacity:.8;font-weight:400;margin-bottom:10px;font-size:.86rem}#gtePill .card .bt{display:flex;gap:8px;flex-wrap:wrap}' +
     '#gtePill .card .gte-g{color:#EAF0FF;border-color:rgba(170,190,230,.4)}#gtePill .x{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;opacity:.6;font-size:18px;cursor:pointer}' +
     'html[data-theme="light"] #gtePill .card{background:rgba(255,255,255,.98);color:#0B1630;border-color:rgba(20,40,90,.2)}html[data-theme="light"] #gtePill .card .gte-g{color:#0B1630;border-color:rgba(20,40,90,.3)}' +
@@ -63,24 +63,26 @@
   /* 2. the pill: waits in the corner, opens into the same two choices */
   var pill = null, shownPill = false;
   function hidePill() { if (pill) { pill.classList.add('off'); pill.classList.remove('on', 'open'); } shownPill = true; }
-  /* keep the pill clear of everything else that floats in the corner (chat button, cookie notice, other round buttons) */
+  /* It sits in the bottom LEFT corner (the chat buttons and the page position rail use the right side) and stays still.
+     It only lifts when something fixed, such as the cookie notice, covers that corner, and it never moves while the reader is on it. */
   function place() {
-    if (!pill) return; var vw = innerWidth, vh = innerHeight, W = Math.min((pill.firstChild && pill.querySelector('.gte-pill') ? pill.querySelector('.gte-pill').offsetWidth : 190) || 190, vw - 24), left = vw - 12 - W, base = 14, kids = document.body.children, i, e, r, cs;
+    if (!pill || pill.classList.contains('open') || pill.matches(':hover') || pill.contains(document.activeElement)) return;
+    var vh = innerHeight, bt = pill.querySelector('.gte-pill'), W = (bt && bt.offsetWidth) || 190, base = 14, kids = document.body.children, i, e, r, cs;
     for (i = 0; i < kids.length; i++) {
-      e = kids[i]; if (e === pill || e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || (e.tagName === 'CANVAS')) continue;
-      cs = getComputedStyle(e); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
-      r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.bottom < vh - 220 || r.top >= vh || r.top < vh * .3) continue;       // only small things near the bottom
-      if (r.right <= left - 4 || r.left >= vw) continue;                                                                                     // not in the pill's column
-      base = Math.max(base, vh - r.top + 10);
+      e = kids[i]; if (e === pill || e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.tagName === 'CANVAS') continue;
+      cs = getComputedStyle(e); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || cs.pointerEvents === 'none' || +cs.opacity === 0) continue;
+      r = e.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.bottom < vh - 70 || r.top >= vh || r.top < vh * .3) continue;     // only things resting at the bottom
+      if (r.left >= 14 + W + 4 || r.right <= 0) continue;                                                                                   // not in the left corner
+      base = Math.max(base, Math.round(vh - r.top + 10));
     }
-    pill.style.bottom = base + 'px';
+    if (pill._b !== base) { pill._b = base; pill.style.bottom = base + 'px'; }
   }
   function showPill() {
     if (shownPill || (card && card.getAttribute('data-seen'))) return; shownPill = true;
     pill = document.createElement('div'); pill.id = 'gtePill';
     pill.innerHTML = '<div class="card" role="dialog" aria-label="Next step"><button class="x" type="button" aria-label="Close">&times;</button><b>' + M.t + '</b><small>' + M.s + '</small><div class="bt">' + btns('pill') + '</div></div>' +
       '<button class="gte-pill" type="button" aria-expanded="false" aria-label="' + M.pill + '"><span class=\"lb\">' + M.pill + ' &rsaquo;</span></button>';
-    document.body.appendChild(pill); place(); addEventListener('resize', place); var pi = setInterval(function () { if (!document.getElementById('gtePill')) clearInterval(pi); else place(); }, 1200); var pt; addEventListener('scroll', function () { clearTimeout(pt); pt = setTimeout(place, 350); }, { passive: true });
+    document.body.appendChild(pill); place(); addEventListener('resize', place); var pi = setInterval(function () { if (!document.getElementById('gtePill')) clearInterval(pi); else place(); }, 1200); 
     requestAnimationFrame(function () { requestAnimationFrame(function () { pill.classList.add('on'); }); });
     ev('funnel_pill_show', slug);
     var bt = pill.querySelector('.gte-pill'); setTimeout(function () { if (!pill.classList.contains('open')) { bt.classList.add('mini'); place(); } }, 4500);
