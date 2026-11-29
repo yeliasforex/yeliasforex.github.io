@@ -38,6 +38,7 @@
     var timer = 0; function run() { clearInterval(timer); cur = -1; timer = setInterval(function () { cur = (cur + 1) % 4; setOn(cur); }, 2100); setOn(0); cur = 0; }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { loadRobot(); if (!timer) run(); wp.classList.add('live'); } else { clearInterval(timer); timer = 0; wp.classList.remove('live'); } }); }, {threshold: .25}).observe(wp);
+      if (window.GTE_SAFARI && !still) new IntersectionObserver(function (es) { if (!es[es.length - 1].isIntersecting && loaded) { frame.innerHTML = ''; loaded = false; } }, {rootMargin: '300px 0px'}).observe(wp);
     } else { loadRobot(); run(); }
     nodes.forEach(function (n, i) { n.addEventListener('pointerenter', function () { clearInterval(timer); timer = 0; cur = i; setOn(i); }); n.addEventListener('pointerleave', function () { if (!timer) timer = setInterval(function () { cur = (cur + 1) % 4; setOn(cur); }, 2100); }); n.addEventListener('click', function () { var s = steps[i]; if (s) s.click(); }); });
     addEventListener('pointermove', function (e) { if (!loaded || document.hidden) return; var r = frame.getBoundingClientRect(); post({look: [Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (innerWidth * .45))), Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (innerHeight * .5)))]}); }, {passive: true});

@@ -124,7 +124,7 @@ const bub=$('bub'),bt=$('bt'),rbw=$('rbw');let swT,voice=false,talkUntil=0,moveT
 const rbF=()=>$('rb'),post=m=>{if(m&&m.pose&&(robotWalking||robotFlying)&&!/^(side|side2|front|rest)$/.test(m.pose)){pendingPose=m.pose;m=Object.assign({},m);delete m.pose}try{rbF()&&rbF().contentWindow.postMessage(m,'*')}catch(e){}};
 function staticHost(){rbw.innerHTML='<img class="st" src="icon-192.png" alt="Host">'}
 function loadRobot(){if(rbw.dataset.l)return;rbw.dataset.l=1;if(Q===0){staticHost();return}const f=document.createElement('iframe');f.id='gx-rb';f.title='Host robot';f.setAttribute('loading','lazy');if(inScene()){rbw.style.width=(narrowMQ.matches?'420px':Q>=2?'800px':'560px');rbw.style.height=(narrowMQ.matches?'450px':Q>=2?'860px':'600px')}
-  f.src='robot3d.html?scene=happy&full=1&v=20261102fly3';
+  f.src='robot3d.html?scene=happy&full=1&v=20261102fly3'+(mobile||window.GTE_SAFARI?'&lq=1':'');
   window.__robotFrame=cv=>{if(inScene())robotCopy(cv)};
   rbw.appendChild(f)}
 let speaking=false;
@@ -213,7 +213,7 @@ setInterval(()=>{const rr=rbw.getBoundingClientRect(),see=inScene()?visR>.02:(rr
 /* ---------- camera ---------- */
 const tgt=new THREE.Vector3(0,H*.36,.6);let az=-1.5,el=.95,rad=60,fitR=40,narrow=false,lastTouch=-1e9;const AZ0=-.5,EL0=.36;let azT=AZ0,elT=EL0,radT=40;
 function fit(){const w=screenEl.clientWidth,h=screenEl.clientHeight;cam.aspect=w/h;cam.fov=w/h<1.1?38:30;cam.updateProjectionMatrix();narrow=cam.aspect<.95;const tf=2*Math.tan(cam.fov*Math.PI/360)*cam.aspect;fitR=narrow?(W*.5+4)/tf:(W+(inScene()?13:9))/tf*.92}
-function resize(){const w=screenEl.clientWidth,h=screenEl.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);fit();radT=Math.max(fitR*.45,Math.min(fitR*1.3,radT||fitR))}
+let rsW=0,rsH=0;function resize(){const w=screenEl.clientWidth,h=screenEl.clientHeight;if(!w||!h||(w===rsW&&h===rsH))return;rsW=w;rsH=h;renderer.setSize(w,h,false);fit();radT=Math.max(fitR*.45,Math.min(fitR*1.3,radT||fitR))}
 addEventListener('resize',resize);new ResizeObserver(resize).observe(screenEl);resize();radT=fitR;az=-1.5;rad=fitR*1.5;
 $('zin').onclick=()=>{radT=Math.max(fitR*.45,radT*.82);lastTouch=performance.now()};$('zout').onclick=()=>{radT=Math.min(fitR*1.3,radT*1.2);lastTouch=performance.now()};
 $('rv').onclick=()=>{route.length=0;autoAt=0;ensureSide(true);azT=AZ0;elT=EL0;radT=fitR;lastTouch=performance.now()};
@@ -235,7 +235,7 @@ cv.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefau
 let visR=1;new IntersectionObserver(es=>{visR=es[0].intersectionRatio},{threshold:[0,.1,.25,.4,.6,1]}).observe(screenEl);
 function setQ(q){if(q>=Q)return;Q=q;renderer.setPixelRatio(Math.min(devicePixelRatio,q===1?1.5:1));renderer.shadowMap.enabled=q>0;sun.castShadow=q>0;glow.visible=q>=2;scene.traverse(o=>{if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.needsUpdate=true)}});resize();}
 /* ---------- loop ---------- */
-const rd={box:$('readout'),lab:$('rdLab'),m:$('rdM'),b:$('rdB'),c:$('rdC'),h:$('rdH')},setT=(el,x)=>{if(el&&el._t!==x){el._t=x;el.textContent=x}},sm=$('sm'),sv=$('sv'),sb=$('sb'),sbest=$('sbest'),sworst=$('sworst'),ssav=$('ssav'),toast=$('toast'),t0=performance.now();
+const rd={box:$('readout'),lab:$('rdLab'),m:$('rdM'),b:$('rdB'),c:$('rdC'),h:$('rdH')},setT=(el,x)=>{if(el&&el._t!==x){el._t=x;el.textContent=x}},setH=(el,x)=>{if(el&&el._h!==x){el._h=x;el.innerHTML=x}},sm=$('sm'),sv=$('sv'),sb=$('sb'),sbest=$('sbest'),sworst=$('sworst'),ssav=$('ssav'),toast=$('toast'),t0=performance.now();
 let bI=0,wI=0,shown=DEP,last=performance.now(),ema=.016,frames=0,slow=0,ready=false;
 function proj(p){const q=p.clone().project(cam);return[(q.x+1)/2*screenEl.clientWidth,(1-q.y)/2*screenEl.clientHeight]}
 function place(el,pos,on,dy){let [x,y]=proj(pos.clone().setY(pos.y+(dy||.3)));const w=el.offsetWidth/2+8,sw=screenEl.clientWidth;x=Math.max(w,Math.min(sw-w,x));y=Math.max(el.offsetHeight*1.4+54,y);el.style.left=x+'px';el.style.top=y+'px';el.classList.toggle('on',on)}
@@ -254,12 +254,12 @@ function frame(now){requestAnimationFrame(frame);if(document.hidden||visR<.02){l
       else if(m[3]<-2&&!seen.loss){seen.loss=1;say(`${MN[mo]} ${m[0]} lost ${Math.abs(m[3]).toFixed(1)}%. Every trade has a stop loss, so losing months stay small, and I never hide them.`,'concerned')}
       else if(YS.length>1&&YS.some(o=>o.e===ai+1&&o.e<n)&&!seen['y'+ai]){seen['y'+ai]=1;const o=YS.find(o=>o.e===ai+1);say(`End of ${o.y}: the simulation grew ${o.r}% that year. Notice how the curve keeps climbing, with dips along the way.`,'point')}}}
   
-  shown+=(b-shown)*.16;sb.textContent=money(shown);
+  shown+=(b-shown)*.16;if(Math.abs(b-shown)<.5)shown=b;setT(sb,money(shown));
   const tile=i=>{const x=M[i],p=x[2]*bal0/DEP;return `${MN[x[1]-1]} ${String(x[0]).slice(2)} <small>${x[3]>=0?'+':''}${x[3].toFixed(1)}% · ${x[2]>=0?'+':'-'}${money(Math.abs(p))}</small>`};
-  sbest.innerHTML=tile(bI);sworst.innerHTML=M[wI][3]<0?tile(wI):'none yet';
+  setH(sbest,tile(bI));setH(sworst,M[wI][3]<0?tile(wI):'none yet');
   const mult=b/bal0;MS.forEach(k=>{if(mult>=k&&!crossed.has(k)){crossed.add(k);hop();beep([523,659,784,1046],.16,.05);toast.innerHTML=`<b>${k}× your money</b><span>${money(bal0)} → ${money(bal0*k)}</span>`;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2800);emit(pos,80,7,6);if(playing)say(`${k} times your starting money, in the simulation. Remember: it is a backtest, not a promise.`,'cheer')}else if(mult<k*.97)crossed.delete(k)});
   if(playing&&!reduce&&Math.random()<.5)emit(pos,1,.5,.9);stepP(dt);
-  YS.forEach(o=>{const a=o.s?cum[o.s-1]:DEP,vv=Math.min(v,o.e),r0=v<=o.s?0:(rawAt(vv)/a-1)*100,el2=$('y'+o.y);if(el2){el2.textContent='+'+Math.round(r0)+'%';$('yb'+o.y).style.width=Math.min(100,r0/maxYr*100)+'%'}});
+  YS.forEach(o=>{const a=o.s?cum[o.s-1]:DEP,vv=Math.min(v,o.e),r0=v<=o.s?0:(rawAt(vv)/a-1)*100,el2=$('y'+o.y);if(el2&&el2._r!==Math.round(r0)){el2._r=Math.round(r0);el2.textContent='+'+Math.round(r0)+'%';$('yb'+o.y).style.width=Math.min(100,r0/maxYr*100)+'%'}});
   /* camera */
   const idle=now-lastTouch>3500&&!reduce,intro=Math.min(1,(now-t0)/2400),ie=1-Math.pow(1-intro,3);
   if(idle&&!tour)azT=AZ0+Math.sin(now*.00033)*.2;
@@ -299,7 +299,7 @@ requestAnimationFrame(frame);
   const p1=big.querySelector('.sp1'),dot=big.querySelector('.spdot');p1.style.strokeDasharray='1 1';p1.style.strokeDashoffset='1';
   const ps=big.querySelector('.sp1');
   const upd=()=>{const f=Math.min(1,v/n);p1.style.strokeDashoffset=String(1-f);const a=rawAt(v),x=f*100,y=(1-((a-mn)/(mx-mn||1))*(Hh-6)/Hh-3/Hh)*100;dot.style.left=x+'%';dot.style.top=y+'%'};
-  (function loop(){upd();requestAnimationFrame(loop)})();
+  let spv=null;(function loop(){if(visR>=.02&&v!==spv&&!document.hidden){spv=v;upd()}requestAnimationFrame(loop)})();
   /* gauges */
   const g=(id,html)=>{const el=$(id);if(el)el.insertAdjacentHTML('beforeend',html)};
   g('sWN',`<i class="gz ring" style="--p:${ST.win.toFixed(1)}"></i>`);

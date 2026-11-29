@@ -20,7 +20,7 @@
   function atmosphere() {
     const hero = document.querySelector('.hero'); if (!hero || hero.querySelector('.wow-aurora')) return;
     const a = document.createElement('div'); a.className = 'wow-aurora'; a.setAttribute('aria-hidden', 'true'); a.innerHTML = '<i></i><i></i><i></i>'; hero.prepend(a);
-    if (REDUCED) return;
+    if (REDUCED || window.GTE_SAFARI) return;
     const cv = document.createElement('canvas'); cv.className = 'wow-dust'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
     const ctx = cv.getContext('2d'); let W = 0, H = 0, run = false, ps = [];
     const size = () => { const r = hero.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height + 68; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };

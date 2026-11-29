@@ -39,3 +39,18 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
+
+/* Safari and every iPhone / iPad browser: large blurred layers that move all the time use so much memory that the tab reloads while scrolling.
+   The same soft colours stay, drawn as plain gradients that do not move. */
+(function () {
+  var n = navigator, ua = n.userAgent || '';
+  var ios = /iP(hone|ad|od)/.test(ua) || (n.platform === 'MacIntel' && n.maxTouchPoints > 1);
+  if (!ios && !(/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|OPR|Android/.test(ua))) return;
+  window.GTE_SAFARI = true; document.documentElement.classList.add('gte-saf');
+  var st = document.createElement('style'); st.id = 'gte-saf-css';
+  st.textContent = 'html.gte-saf #main .pubx-s:after,html.gte-saf #main .page-head:before,html.gte-saf .pd-aur,html.gte-saf .pd-aur b,html.gte-saf .wow-aurora i,html.gte-saf .phone-wrap:before{filter:none!important;animation:none!important;will-change:auto!important}'
+    + 'html.gte-saf .fz-orb,html.gte-saf .pd-orb{filter:none!important;animation:none!important;-webkit-mask-image:radial-gradient(closest-side,#000 0,transparent 100%);mask-image:radial-gradient(closest-side,#000 0,transparent 100%)}'
+    + 'html.gte-saf body:before{animation:none!important;will-change:auto!important;inset:0!important}'
+    + 'html.gte-saf .wow-orb,html.gte-saf .wow-dust{display:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();

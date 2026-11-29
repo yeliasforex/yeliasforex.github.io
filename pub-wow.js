@@ -114,7 +114,7 @@
   /* ---- 4. depth: tilt, lean-in buttons, a light that follows the cursor ---- */
   var orb = document.createElement('div'); orb.className = 'wow-orb'; document.body.appendChild(orb);
   var ox = innerWidth / 2, oy = innerHeight / 2, tx = ox, ty = oy;
-  (function loop() { ox += (tx - ox) * .12; oy += (ty - oy) * .12; orb.style.transform = 'translate3d(' + (ox - 190) + 'px,' + (oy - 190) + 'px,0)'; requestAnimationFrame(loop); })();
+  if (!window.GTE_SAFARI) (function loop() { ox += (tx - ox) * .12; oy += (ty - oy) * .12; orb.style.transform = 'translate3d(' + (ox - 190) + 'px,' + (oy - 190) + 'px,0)'; requestAnimationFrame(loop); })();
   var TILT = '.ds-card, .pd-k, .pd-en, .plan, .facts .fact, .pd-today button';
   document.addEventListener('pointermove', function (e) {
     tx = e.clientX; ty = e.clientY; orb.classList.add('on');
