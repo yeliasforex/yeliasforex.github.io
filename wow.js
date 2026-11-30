@@ -109,7 +109,7 @@
       const price = Number(pick.price_usd), cover = pick.limit_usd == null ? 'any deposit size' : 'deposits up to ' + usd(pick.limit_usd * TOL, 0) + ' with tolerance';
       res.innerHTML = `<span class="wow-pick" key="${esc(pick.id)}"><span>Your plan</span><b>${esc(pick.name)}</b><span>${usd(price, 0)} / year</span></span>
         <span class="wow-day">about <b>${usd(price / 365)}</b> a day · covers ${cover}</span>
-        <a class="btn ${'mint'}" href="pricing.html#buy-${esc(pick.id)}" data-pick="${esc(pick.id)}">Choose ${esc(pick.name)}</a>`;
+        <a class="btn ${'mint'}" href="/pricing.html#buy-${esc(pick.id)}" data-pick="${esc(pick.id)}">Choose ${esc(pick.name)}</a>`;
       document.querySelectorAll('.plan').forEach(c => c.classList.toggle('wow-hl', c.id === 'plan-' + pick.id));
       const b = res.querySelector('[data-pick]'); b.onclick = e => { const t = document.querySelector('[data-buy="' + pick.id + '"]'); if (t && document.getElementById('plans')) { e.preventDefault(); t.click(); } };
     }

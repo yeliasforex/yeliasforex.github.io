@@ -40,13 +40,13 @@
   /* ---- installed app only: no marketing site, just the account and its related pages ---- */
   function appOnly() {
     if (!window.gteApp.standalone && !/[?&]appui=1/.test(location.search)) return;
-    var path = location.pathname.split('/').pop() || 'index.html';
-    if (/^(index\.html|free-backtest\.html|gold-ea-mt5\.html|best-gold-ea-mt5\.html|goldtriengine-review\.html|fusion-markets-ic-markets-gold-ea\.html)$/.test(path) && !/appui=1/.test(location.search)) { location.replace('my-account.html'); return; }
-    var keep = /^(my-account|pricing|guide|faq|download|apps)\.html/;
+    var path = location.pathname.replace(/^\//, '') || 'index.html';
+    if (/^(index\.html|free-backtest\.html|gold-ea-mt5\.html|best-gold-ea-mt5\.html|goldtriengine-review\.html|fusion-markets-ic-markets-gold-ea\.html)$/.test(path) && !/appui=1/.test(location.search)) { location.replace('/my-account.html'); return; }
+    var keep = /^\/?(my-account|pricing|guide|faq|download|apps)\.html/;
     document.querySelectorAll('.nav a').forEach(function (a) { var h = a.getAttribute('href') || ''; if (!keep.test(h) || a.classList.contains('pill')) a.hidden = true; });
-    var br = document.querySelector('.brand'); if (br) br.setAttribute('href', 'my-account.html');
+    var br = document.querySelector('.brand'); if (br) br.setAttribute('href', '/my-account.html');
     appCss(); var f = document.querySelector('body > footer, footer'); if (f) f.hidden = true;
-    var mn = document.querySelector('main'); if (mn && !mn.querySelector('.app-legal')) { var lg = document.createElement('p'); lg.className = 'app-legal'; lg.innerHTML = '<a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="risk.html">Risk</a>'; mn.appendChild(lg); }
+    var mn = document.querySelector('main'); if (mn && !mn.querySelector('.app-legal')) { var lg = document.createElement('p'); lg.className = 'app-legal'; lg.innerHTML = '<a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/refund.html">Refunds</a><a href="/risk.html">Risk</a>'; mn.appendChild(lg); }
   }
 
   /* ---- installed app only: bottom bar and a one-time welcome ---- */
@@ -74,7 +74,7 @@
     if (document.getElementById('gte-welcome')) return;
     var o = document.createElement('div'); o.id = 'gte-welcome'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Welcome');
     o.innerHTML = '<div class="wl-card"><img src="/icon-192.png" alt="" width="56" height="56"><h2>Welcome to GoldTriEngine</h2><p>Three steps to get going:</p>'
-      + '<ol><li><b>Get the EA on your PC.</b> <a href="download.html">Download and set up</a> (MetaTrader 5 on Windows).</li><li><b>Paste your key</b> and attach it to a gold chart. Your status turns green here.</li><li><b>Turn on phone alerts</b> in <a href="my-account.html#settings">Settings</a>.</li></ol>'
+      + '<ol><li><b>Get the EA on your PC.</b> <a href="/download.html">Download and set up</a> (MetaTrader 5 on Windows).</li><li><b>Paste your key</b> and attach it to a gold chart. Your status turns green here.</li><li><b>Turn on phone alerts</b> in <a href="/my-account.html#settings">Settings</a>.</li></ol>'
       + '<button type="button" class="wl-ok">Got it</button></div>';
     o.querySelector('.wl-ok').onclick = function () { try { localStorage.setItem('gte_welcome', '1'); } catch (e) {} o.remove(); };
     o.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { try { localStorage.setItem('gte_welcome', '1'); } catch (e) {} }); });

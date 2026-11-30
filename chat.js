@@ -53,7 +53,7 @@
   box.innerHTML = `<div class="gc-h"><div><b>GoldTriEngine assistant</b><small>AI answers about setup, plans and your license</small></div><button class="gc-x" aria-label="Close">&times;</button></div>
     <div class="gc-m" id="gcm"></div>
     <form class="gc-f" id="gcf"><input id="gci" maxlength="600" placeholder="Type your question..." autocomplete="off" aria-label="Your question"><button type="submit">Send</button></form>
-    <div class="gc-n">AI assistant: it can make mistakes and is not financial advice. Past results do not guarantee future results; gold trading carries a high risk of loss (<a href="risk.html">risk disclaimer</a>). Never share passwords or your full key. Need a person? <a href="${SUPPORT}" target="_blank" rel="noopener">Telegram support</a>.</div>`;
+    <div class="gc-n">AI assistant: it can make mistakes and is not financial advice. Past results do not guarantee future results; gold trading carries a high risk of loss (<a href="/risk.html">risk disclaimer</a>). Never share passwords or your full key. Need a person? <a href="${SUPPORT}" target="_blank" rel="noopener">Telegram support</a>.</div>`;
   document.body.append(fab, box);
   const M = box.querySelector('#gcm'), F = box.querySelector('#gcf'), I = box.querySelector('#gci'), B = F.querySelector('button');
   const add = (cls, html) => { const d = document.createElement('div'); d.className = 'gc-b ' + cls; d.innerHTML = html; M.appendChild(d); M.scrollTop = M.scrollHeight; return d; };

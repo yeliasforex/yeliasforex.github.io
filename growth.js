@@ -41,7 +41,7 @@
 
   /* 2. privacy notice: says what is used and lets the visitor switch the anonymous visit counter off */
   if (!get('gte_consent') && !/\/admin/.test(path)) {
-    var ck = el('div', 'gx-cookie', '<div>We keep a small amount of data in your browser to make the site work, and count visits anonymously (no cookies, no ads, no trackers). Details, and how to stop the count, are in the <a href="' + (path.indexOf('/blog/') === 0 ? '../' : '') + 'privacy.html#stats">privacy policy</a>.</div><div class="gx-row"><button class="gx-btn p" type="button" data-ok>OK</button></div>');
+    var ck = el('div', 'gx-cookie', '<div>We keep a small amount of data in your browser to make the site work, and count visits anonymously (no cookies, no ads, no trackers). Details, and how to stop the count, are in the <a href="/privacy.html#stats">privacy policy</a>.</div><div class="gx-row"><button class="gx-btn p" type="button" data-ok>OK</button></div>');
     ck.setAttribute('role', 'dialog'); ck.setAttribute('aria-label', 'Privacy notice');
     var lift = function (on) { try { if (on) document.documentElement.style.setProperty('--lift', (ck.offsetHeight + 8) + 'px'); else document.documentElement.style.removeProperty('--lift'); } catch (e) {} };
     ck.querySelector('[data-ok]').onclick = function () { set('gte_consent', 'ok'); ck.remove(); lift(false); };

@@ -4,13 +4,13 @@
   function add() {
     var nav = document.querySelector('nav.nav');
     if (nav && !nav.querySelector('[data-pw]')) {
-      var a = document.createElement('a'); a.href = 'customers.html'; a.textContent = 'Proof Wall'; a.setAttribute('data-pw', '1');
+      var a = document.createElement('a'); a.href = '/customers.html'; a.textContent = 'Proof Wall'; a.setAttribute('data-pw', '1');
       var pr = [].filter.call(nav.querySelectorAll('a'), function (x) { return /pricing/.test(x.getAttribute('href') || ''); })[0];
       nav.insertBefore(a, pr || null);
     }
     var li = [].filter.call(document.querySelectorAll('footer .foot a'), function (x) { return /pricing\.html/.test(x.getAttribute('href') || ''); })[0];
     if (li && li.parentNode && li.parentNode.parentNode && !li.parentNode.parentNode.querySelector('[data-pwf]')) {
-      var n = document.createElement('li'); n.innerHTML = '<a href="customers.html" data-pwf="1">Proof Wall</a>'; li.parentNode.parentNode.insertBefore(n, li.parentNode.nextSibling);
+      var n = document.createElement('li'); n.innerHTML = '<a href="/customers.html" data-pwf="1">Proof Wall</a>'; li.parentNode.parentNode.insertBefore(n, li.parentNode.nextSibling);
     }
   }
   var c = null; try { c = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
