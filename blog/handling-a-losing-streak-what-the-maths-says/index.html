@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handling a Losing Streak: What the Maths Says About Bad Runs | GoldTriEngine</title>
+<meta name="description" content="Long strings of losses are normal even in a good system. See the exact chance of a 5, 8 or 10 loss streak in 100 trades, and a plan for staying disciplined through one.">
+<link rel="canonical" href="https://goldtriengine.com/blog/handling-a-losing-streak-what-the-maths-says/">
+<meta name="author" content="Yelias">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldTriEngine">
+<meta property="og:title" content="Handling a Losing Streak: What the Maths Says About Bad Runs | GoldTriEngine">
+<meta property="og:description" content="Long strings of losses are normal even in a good system. See the exact chance of a 5, 8 or 10 loss streak in 100 trades, and a plan for staying disciplined through one.">
+<meta property="og:url" content="https://goldtriengine.com/blog/handling-a-losing-streak-what-the-maths-says/">
+<meta property="og:image" content="https://goldtriengine.com/blog/img/handling-a-losing-streak-what-the-maths-says.png?v=20261108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Handling a Losing Streak: What the Maths Says About Bad Runs | GoldTriEngine">
+<meta name="twitter:description" content="Long strings of losses are normal even in a good system. See the exact chance of a 5, 8 or 10 loss streak in 100 trades, and a plan for staying disciplined through one.">
+<meta name="twitter:image" content="https://goldtriengine.com/blog/img/handling-a-losing-streak-what-the-maths-says.png?v=20261108">
+<link rel="alternate" type="application/rss+xml" title="GoldTriEngine blog" href="/blog/feed.xml">
+
+
+<meta name="theme-color" content="#F4F6FB">
+<meta property="og:site_name" content="GoldTriEngine">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261101m2">
+<link rel="stylesheet" href="/wow.css?v=20261101m2">
+<link rel="stylesheet" href="/theme.css?v=20261021app5">
+<link rel="stylesheet" href="/blog.css?v=20261108bl4">
+<link rel="stylesheet" href="/blog-pro.css?v=20261108bl4">
+<script src="/theme.js?v=20261130saf"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GoldTriEngine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js?v=20261130ln" defer></script><script src="/track.js?v=20261021app5" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+<link rel="stylesheet" href="/pub-ds.css?v=12">
+<link rel="stylesheet" href="/pub-tone.css?v=2">
+<link rel="stylesheet" href="/pub-premium.css?v=7">
+<link rel="stylesheet" href="/pub-wow.css?v=35">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Handling a Losing Streak: What the Maths Says About Bad Runs","description":"Long strings of losses are normal even in a good system. See the exact chance of a 5, 8 or 10 loss streak in 100 trades, and a plan for staying disciplined through one.","image":["https://goldtriengine.com/blog/img/handling-a-losing-streak-what-the-maths-says.png"],"datePublished":"2026-12-02","dateModified":"2026-12-02","author":{"@type":"Person","name":"Yelias"},"publisher":{"@type":"Organization","name":"GoldTriEngine","logo":{"@type":"ImageObject","url":"https://goldtriengine.com/icon-192.png"}},"mainEntityOfPage":"https://goldtriengine.com/blog/handling-a-losing-streak-what-the-maths-says/","articleSection":"Psychology","wordCount":338,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldtriengine.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldtriengine.com/blog/"},{"@type":"ListItem","position":3,"name":"Psychology","item":"https://goldtriengine.com/blog/category/psychology/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many losses in a row is normal?","acceptedAnswer":{"@type":"Answer","text":"More than most people expect. The table shows that streaks of five or more are common over 100 trades, even at a 60% win rate."}},{"@type":"Question","name":"When is a streak a sign the strategy has stopped working?","acceptedAnswer":{"@type":"Answer","text":"When it is much longer or deeper than testing suggested, together with a change in the market the strategy relied on. A streak inside the expected range is not evidence."}},{"@type":"Question","name":"Should I stop a robot after a losing streak?","acceptedAnswer":{"@type":"Answer","text":"Only by a rule you set in advance, such as a drawdown limit. Stopping on feeling usually means stopping at the worst time."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="GoldTriEngine home"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/index.html#account">Live account</a><a href="/index.html#how">How it works</a><a href="/index.html#backtest">Backtest</a><a href="/free-backtest.html">Free EA</a><a href="/pricing.html">Pricing</a><a href="/guide.html">Guide</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/my-account.html">My account</a><a class="pill" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener"><span class="dot"></span>Watch live</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="bl-wrap"><header class="bl-head"><nav class="bl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <a href="/blog/category/psychology/">Psychology</a> <span>/</span> <span>Handling a Losing Streak: What the Maths Says About Bad Runs</span></nav><a class="bl-chip" href="/blog/category/psychology/"><i></i>Psychology</a><h1>Handling a Losing Streak: What the Maths Says About Bad Runs</h1><p class="bl-answer">Even a strategy that wins 60% of the time will often hit a run of five losses somewhere in 100 trades, and a 50% strategy will more often than not. Long losing streaks are normal, not a sign that the system is broken, so decide in advance how you will handle one.</p><div class="bl-meta"><span><b>Yelias</b></span><span>Published 2 December 2026</span><span>2 min read</span></div></header><div class="bl-grid"><article class="bl-body"><h2 id="streaks-are-part-of-the-maths">Streaks are part of the maths</h2>
+<p>People expect wins and losses to alternate. Random sequences do not. If trades were independent, with a fixed chance of winning, <strong>long runs of the same outcome appear far more often than intuition suggests</strong>. The numbers below are exact calculations for 100 independent trades.</p>
+<div class="bl-tw"><table><thead><tr><th>Win rate</th><th>5+ losses in a row</th><th>8+ losses in a row</th><th>10+ losses in a row</th></tr></thead><tbody><tr><td class="">40%</td><td class="">97.6%</td><td class="">49.0%</td><td class="">20.5%</td></tr><tr><td class="">50%</td><td class="">81.0%</td><td class="">17.0%</td><td class="">4.4%</td></tr><tr><td class="">60%</td><td class="">45.9%</td><td class="">3.6%</td><td class="">0.6%</td></tr><tr><td class="">70%</td><td class="">15.3%</td><td class="">0.4%</td><td class="">0.0%</td></tr></tbody></table></div><figcaption>Chance of at least one such streak somewhere in 100 independent trades. Real trades are not perfectly independent, but this is the honest baseline.</figcaption>
+<figure class="bl-fig"><h4>Chance of at least one run of 5 losses in 100 trades</h4><p class="bl-sub">By win rate</p><svg viewBox="0 0 640 300" class="bl-svg" role="img" aria-label="Chance of a 5-loss streak in 100 trades"><line class="bl-gl z" x1="44" x2="628" y1="264.0" y2="264.0"/><text class="bl-yt" x="38" y="267.0" text-anchor="end">0</text><line class="bl-gl" x1="44" x2="628" y1="211.0" y2="211.0"/><text class="bl-yt" x="38" y="214.0" text-anchor="end">25</text><line class="bl-gl" x1="44" x2="628" y1="158.0" y2="158.0"/><text class="bl-yt" x="38" y="161.0" text-anchor="end">50</text><line class="bl-gl" x1="44" x2="628" y1="105.0" y2="105.0"/><text class="bl-yt" x="38" y="108.0" text-anchor="end">75</text><line class="bl-gl" x1="44" x2="628" y1="52.0" y2="52.0"/><text class="bl-yt" x="38" y="55.0" text-anchor="end">100</text><rect class="bl-bar gold" style="--i:0" x="94.0" y="57.0" width="46.0" height="207.0" rx="3"/><text class="bl-bv" x="117.0" y="51.0" text-anchor="middle" style="--i:0">98%</text><text class="bl-xt" x="117.0" y="286" text-anchor="middle">40%</text><rect class="bl-bar gold" style="--i:1" x="240.0" y="92.2" width="46.0" height="171.8" rx="3"/><text class="bl-bv" x="263.0" y="86.2" text-anchor="middle" style="--i:1">81%</text><text class="bl-xt" x="263.0" y="286" text-anchor="middle">50%</text><rect class="bl-bar pos" style="--i:2" x="386.0" y="166.7" width="46.0" height="97.3" rx="3"/><text class="bl-bv" x="409.0" y="160.7" text-anchor="middle" style="--i:2">46%</text><text class="bl-xt" x="409.0" y="286" text-anchor="middle">60%</text><rect class="bl-bar pos" style="--i:3" x="532.0" y="231.6" width="46.0" height="32.4" rx="3"/><text class="bl-bv" x="555.0" y="225.6" text-anchor="middle" style="--i:3">15%</text><text class="bl-xt" x="555.0" y="286" text-anchor="middle">70%</text></svg><figcaption>Even at 70% wins, a run of five losses is a real possibility. At 40% it is nearly certain.</figcaption></figure>
+<h2 id="what-it-does-to-a-trader">What it does to a trader</h2>
+<ul><li><strong>Doubt.</strong> After four losses, many traders switch off a sound system, just before it would have recovered.</li><li><strong>Over-correction.</strong> Changing settings after a streak means you are tuning to noise. See <a href="/blog/overfitting-why-perfect-backtests-fail-live/">overfitting</a>.</li><li><strong>Bigger size to get it back,</strong> which turns a normal streak into a damaging one. See <a href="/blog/trading-psychology-fomo-revenge-trading/">FOMO and revenge trading</a>.</li></ul>
+<h2 id="a-plan-for-the-bad-run">A plan for the bad run</h2>
+<ol class="bl-steps"><li><strong>Know your longest expected streak</strong> from testing, and double it as a buffer.</li><li><strong>Check the size:</strong> if that streak would cost more than you can accept, the position is too big. See <a href="/blog/position-sizing-risk-of-ruin/">position sizing</a>.</li><li><strong>Write a stop rule in advance,</strong> for example &#x27;after a 6% drawdown I pause and review&#x27;, and follow it.</li><li><strong>Review, do not tinker.</strong> Check that the system is doing what it should, and only change it if you find a real fault.</li><li><strong>Reduce size, not the rules,</strong> if you need to feel safer.</li></ol>
+<aside class="bl-call "><b class="t">A useful reframe</b><p>A losing streak does not tell you the system is broken. It tells you whether your position size and your nerves were set up for normal variation.</p></aside><h2 id="faq">Frequently asked questions</h2><div class="bl-faq"><details><summary>How many losses in a row is normal?</summary><p>More than most people expect. The table shows that streaks of five or more are common over 100 trades, even at a 60% win rate.</p></details><details><summary>When is a streak a sign the strategy has stopped working?</summary><p>When it is much longer or deeper than testing suggested, together with a change in the market the strategy relied on. A streak inside the expected range is not evidence.</p></details><details><summary>Should I stop a robot after a losing streak?</summary><p>Only by a rule you set in advance, such as a drawdown limit. Stopping on feeling usually means stopping at the worst time.</p></details></div><h2 id="sources">Sources and method</h2><ul class="bl-src"><li>Standard risk-management and statistics formulas. Every example in this lesson uses made-up round numbers to show how the maths works; none of them is a result or a forecast.</li></ul><div class="bl-author"><div class="av">Y</div><p><b>Yelias</b>, GoldTriEngine. We trade gold with an automated EA and publish every trade in public. Everything here is built from that live data. <a href="/index.html#account">See the live account</a> or <a href="/pricing.html">the EA</a>.</p></div><div class="bl-disc"><b>Not financial advice.</b> This is education and research, not a recommendation to buy or sell anything. Trading gold and CFDs carries a high risk of loss, and past results, back-tests and forecasts do not guarantee future results. Read our <a href="/risk.html">risk disclaimer</a>. Numbers in this article are computed by our own software from our own price data and trading account; drafting is assisted by AI. Written under the name Yelias.</div></article><aside class="bl-aside"><nav class="bl-toc" aria-label="On this page"><b>On this page</b><a href="#streaks-are-part-of-the-maths">Streaks are part of the maths</a><a href="#what-it-does-to-a-trader">What it does to a trader</a><a href="#a-plan-for-the-bad-run">A plan for the bad run</a><a href="#faq">Frequently asked questions</a><a href="#sources">Sources and method</a></nav><div class="bl-side-cta"><p>Watch the same EA trade gold live, 24/5, with every entry and exit explained.</p><a class="btn primary" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Watch live</a></div></aside></div></div><div class="bl-wrap"><section class="bl-related"><h2>Keep reading</h2><div class="bl-cards"><a class="bl-card" href="/blog/trading-psychology-fomo-revenge-trading/"><span class="bl-chip"><i></i>Psychology</span><h3>Trading Psychology: FOMO, Revenge Trading and Drawdown Stress</h3><p>Why smart traders break their own rules: loss aversion, FOMO, revenge trades and overconfidence, plus a simple rulebook and the drawdown numbers that show how normal a bad stretch is.</p><div class="bl-meta"><span>2 Nov 2026</span><span>4 min read</span></div></a></div></section></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/./"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+        <p style="margin:16px 0 0;max-width:30ch">A gold (XAUUSD) Expert Advisor for MetaTrader 5, trading live in public, 24/5.</p>
+      </div>
+      <div><h4>Watch</h4><ul><li><a href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Live stream</a></li><li><a href="https://www.youtube.com/@GoldTriEngine" rel="noopener">YouTube channel</a></li><li><a href="https://www.tiktok.com/@goldtriengine" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://t.me/+l7QyD_fRy25mNWJl" rel="noopener">Telegram channel</a></li><li><a href="/contact.html">Contact &amp; support</a></li><li><a href="/stream-bot.html">Stream software</a></li><li><a href="https://t.me/GoldTriEngine_Support" rel="noopener">Support</a></li><li><a href="https://www.myfxbook.com/portfolio/goldtriengine/12235544" rel="noopener">Myfxbook</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/pricing.html">Pricing</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/blog/">Blog &amp; Academy</a></li><li><a href="/guide.html">How to judge a gold EA</a></li><li><a href="/gold-ea-mt5.html">Gold EA for MT5</a></li><li><a href="/best-gold-ea-mt5.html">Best gold EA? 10 checks</a></li><li><a href="/goldtriengine-review.html">Review: is it legit?</a></li><li><a href="/fusion-markets-ic-markets-gold-ea.html">Fusion and IC Markets</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/apps.html">Get the app</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+    </div>
+    <p class="risk">© 2026 GoldTriEngine · Built by Yelias · Contact: <a href="/contact.html">contact page</a> or Telegram <a href="https://t.me/GoldTriEngine_Support">@GoldTriEngine_Support</a><br>
+    Trading involves substantial risk of loss. Nothing on this site is financial advice, a trade signal or a promise of profit. Backtest results are simulated, and past results do not guarantee future results. Broker links on this site are affiliate links. The stream's voice host is AI-generated.</p>
+  </div>
+</footer>
+<a class="fab" href="https://t.me/GoldTriEngine_Support" rel="noopener" aria-label="Message GoldTriEngine on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM8.9 14.1l9.8-6.2c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.5z"/></svg><span>Contact us</span></a>
+<script src="/site.js?v=20261021app5" defer></script><script src="/pwnav.js?v=20261130ln" defer></script><script src="/growth.js?v=20261130ln" defer></script>
+<script src="/wow.js?v=20261130ln" defer></script>
+<script src="/chat.js?v=20261130ln" defer></script>
+<script src="/pub-ds-page.js?v=3" defer></script><script src="/partner-track.js?v=20261102p1" defer></script><script src="/pub-wow.js?v=10" defer></script>
+<script src="/pub-social.js?v=2" defer></script><script src="/blog.js?v=20261108bl4" defer></script>
+<script src="/blog-pro.js?v=20261108bl4" defer></script>
+</body>
+</html>
