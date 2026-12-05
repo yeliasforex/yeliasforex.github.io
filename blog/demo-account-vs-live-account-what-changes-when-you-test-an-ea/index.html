@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Account vs Live Account: What Changes When You Test an EA | GoldTriEngine</title>
+<meta name="description" content="A demo account tests an EA&#x27;s rules, not your nerves or your broker&#x27;s real fills. See what is the same, what differs on a live account, and how to move over safely.">
+<link rel="canonical" href="https://goldtriengine.com/blog/demo-account-vs-live-account-what-changes-when-you-test-an-ea/">
+<meta name="author" content="Yelias">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldTriEngine">
+<meta property="og:title" content="Demo Account vs Live Account: What Changes When You Test an EA | GoldTriEngine">
+<meta property="og:description" content="A demo account tests an EA&#x27;s rules, not your nerves or your broker&#x27;s real fills. See what is the same, what differs on a live account, and how to move over safely.">
+<meta property="og:url" content="https://goldtriengine.com/blog/demo-account-vs-live-account-what-changes-when-you-test-an-ea/">
+<meta property="og:image" content="https://goldtriengine.com/blog/img/demo-account-vs-live-account-what-changes-when-you-test-an-ea.png?v=20261108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Demo Account vs Live Account: What Changes When You Test an EA | GoldTriEngine">
+<meta name="twitter:description" content="A demo account tests an EA&#x27;s rules, not your nerves or your broker&#x27;s real fills. See what is the same, what differs on a live account, and how to move over safely.">
+<meta name="twitter:image" content="https://goldtriengine.com/blog/img/demo-account-vs-live-account-what-changes-when-you-test-an-ea.png?v=20261108">
+<link rel="alternate" type="application/rss+xml" title="GoldTriEngine blog" href="/blog/feed.xml">
+
+
+<meta name="theme-color" content="#F4F6FB">
+<meta property="og:site_name" content="GoldTriEngine">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261101m2">
+<link rel="stylesheet" href="/wow.css?v=20261101m2">
+<link rel="stylesheet" href="/theme.css?v=20261021app5">
+<link rel="stylesheet" href="/blog.css?v=20261108bl4">
+<link rel="stylesheet" href="/blog-pro.css?v=20261108bl4">
+<script src="/theme.js?v=20261130saf"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GoldTriEngine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js?v=20261130ln" defer></script><script src="/track.js?v=20261021app5" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+<link rel="stylesheet" href="/pub-ds.css?v=12">
+<link rel="stylesheet" href="/pub-tone.css?v=2">
+<link rel="stylesheet" href="/pub-premium.css?v=7">
+<link rel="stylesheet" href="/pub-wow.css?v=35">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Demo Account vs Live Account: What Changes When You Test an EA","description":"A demo account tests an EA's rules, not your nerves or your broker's real fills. See what is the same, what differs on a live account, and how to move over safely.","image":["https://goldtriengine.com/blog/img/demo-account-vs-live-account-what-changes-when-you-test-an-ea.png"],"datePublished":"2026-12-05","dateModified":"2026-12-05","author":{"@type":"Person","name":"Yelias"},"publisher":{"@type":"Organization","name":"GoldTriEngine","logo":{"@type":"ImageObject","url":"https://goldtriengine.com/icon-192.png"}},"mainEntityOfPage":"https://goldtriengine.com/blog/demo-account-vs-live-account-what-changes-when-you-test-an-ea/","articleSection":"EA Education","wordCount":302,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldtriengine.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldtriengine.com/blog/"},{"@type":"ListItem","position":3,"name":"EA Education","item":"https://goldtriengine.com/blog/category/ea-education/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long should I test an EA on demo?","acceptedAnswer":{"@type":"Answer","text":"At least two to four weeks, so you see more than one kind of market day. Longer is better, because a short window can be lucky or unlucky."}},{"@type":"Question","name":"Why do live results differ from demo?","acceptedAnswer":{"@type":"Answer","text":"Live trading has real fills, slippage, wider spreads during news and your own reactions to real losses. Demo usually hides most of these."}},{"@type":"Question","name":"Should I start live with a large account?","acceptedAnswer":{"@type":"Answer","text":"No. Start with the smallest size the EA allows and increase slowly after you have seen it work with real money."}},{"@type":"Question","name":"Is the GoldTriEngine live account real money?","acceptedAnswer":{"@type":"Answer","text":"No. The public track record is a demo account and it says so. Test it yourself with the free backtest EA before you decide anything."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="GoldTriEngine home"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/index.html#account">Live account</a><a href="/index.html#how">How it works</a><a href="/index.html#backtest">Backtest</a><a href="/free-backtest.html">Free EA</a><a href="/pricing.html">Pricing</a><a href="/guide.html">Guide</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/my-account.html">My account</a><a class="pill" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener"><span class="dot"></span>Watch live</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="bl-wrap"><header class="bl-head"><nav class="bl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <a href="/blog/category/ea-education/">EA Education</a> <span>/</span> <span>Demo Account vs Live Account: What Changes When You Test an EA</span></nav><a class="bl-chip" href="/blog/category/ea-education/"><i></i>EA Education</a><h1>Demo Account vs Live Account: What Changes When You Test an EA</h1><p class="bl-answer">A demo account is good for checking that an EA installs, trades and manages risk as described. It cannot fully show live conditions: fills and slippage are often better on demo, there is no real money at risk, and your own reactions are untested. Treat demo as step one, then go live small.</p><div class="bl-meta"><span><b>Yelias</b></span><span>Published 5 December 2026</span><span>2 min read</span></div></header><div class="bl-grid"><article class="bl-body"><h2 id="what-a-demo-account-is-good-for">What a demo account is good for</h2>
+<ul><li><strong>Checking the setup.</strong> The EA installs, attaches to the right chart and the Algo Trading button works.</li><li><strong>Seeing the rules in action.</strong> You can watch real entries, stop losses and exits for days or weeks.</li><li><strong>Learning the platform</strong> without any money at risk.</li><li><strong>Building a record</strong> of how the EA behaves in different market conditions.</li></ul>
+<h2 id="what-changes-on-a-live-account">What changes on a live account</h2>
+<div class="bl-tw"><table><thead><tr><th>Topic</th><th>Demo</th><th>Live</th></tr></thead><tbody><tr><td class="">Fills and slippage</td><td class="">Often instant and at the quoted price</td><td class="">Can differ from the quote, especially during news</td></tr><tr><td class="">Spread</td><td class="">Usually the same as live, sometimes steadier</td><td class="">Can widen suddenly near news and rollover</td></tr><tr><td class="">Your feelings</td><td class="">Nothing is at stake</td><td class="">Losing streaks feel very different with real money</td></tr><tr><td class="">Broker behaviour</td><td class="">Not tested</td><td class="">Order rejections, requotes and server delays can appear</td></tr><tr><td class="">Risk of mistakes</td><td class="">A wrong setting costs nothing</td><td class="">A wrong lot size costs real money</td></tr></tbody></table></div>
+<p>The gap is not a reason to skip demo. It is a reason to expect live results to be a little different, and to start with a size where a surprise costs little.</p>
+<h2 id="a-safer-path-to-live">A safer path to live</h2>
+<ol class="bl-steps"><li>Run the EA on a <strong>demo account for at least two to four weeks</strong>, long enough to see losing days as well as winning ones.</li><li>Compare the demo trades with the backtest and the seller&#x27;s live record. Large differences need an explanation.</li><li>Open a live account with the smallest amount the EA allows, and a <strong>small lot size</strong>.</li><li>Run live for several weeks before you increase size, and only by small steps.</li><li>Keep a short journal of what surprised you. See the demo-to-live checklist.</li></ol>
+<aside class="bl-call warn"><b class="t">Demo results are not proof</b><p>A profit on a demo account does not guarantee a profit on a live one. Use demo to remove surprises in the setup, not to predict returns.</p></aside><h2 id="faq">Frequently asked questions</h2><div class="bl-faq"><details><summary>How long should I test an EA on demo?</summary><p>At least two to four weeks, so you see more than one kind of market day. Longer is better, because a short window can be lucky or unlucky.</p></details><details><summary>Why do live results differ from demo?</summary><p>Live trading has real fills, slippage, wider spreads during news and your own reactions to real losses. Demo usually hides most of these.</p></details><details><summary>Should I start live with a large account?</summary><p>No. Start with the smallest size the EA allows and increase slowly after you have seen it work with real money.</p></details><details><summary>Is the GoldTriEngine live account real money?</summary><p>No. The public track record is a demo account and it says so. Test it yourself with the free backtest EA before you decide anything.</p></details></div><h2 id="sources">Sources and method</h2><ul class="bl-src"><li>General market conventions and MetaTrader 5 behaviour. Brokers differ in server time, contract size and trading hours, so always check your own broker&#x27;s contract specification. Examples use made-up round numbers.</li></ul><div class="bl-author"><div class="av">Y</div><p><b>Yelias</b>, GoldTriEngine. We trade gold with an automated EA and publish every trade in public. Everything here is built from that live data. <a href="/index.html#account">See the live account</a> or <a href="/pricing.html">the EA</a>.</p></div><div class="bl-disc"><b>Not financial advice.</b> This is education and research, not a recommendation to buy or sell anything. Trading gold and CFDs carries a high risk of loss, and past results, back-tests and forecasts do not guarantee future results. Read our <a href="/risk.html">risk disclaimer</a>. Numbers in this article are computed by our own software from our own price data and trading account; drafting is assisted by AI. Written under the name Yelias.</div></article><aside class="bl-aside"><nav class="bl-toc" aria-label="On this page"><b>On this page</b><a href="#what-a-demo-account-is-good-for">What a demo account is good for</a><a href="#what-changes-on-a-live-account">What changes on a live account</a><a href="#a-safer-path-to-live">A safer path to live</a><a href="#faq">Frequently asked questions</a><a href="#sources">Sources and method</a></nav><div class="bl-side-cta"><p>Watch the same EA trade gold live, 24/5, with every entry and exit explained.</p><a class="btn primary" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Watch live</a></div></aside></div></div><div class="bl-wrap"><section class="bl-related"><h2>Keep reading</h2><div class="bl-cards"><a class="bl-card" href="/blog/backtest-vs-live-ea-results/"><span class="bl-chip"><i></i>EA Education</span><h3>Backtest vs Live: Why EA Results Differ and How to Check Them</h3><p>Why a great EA backtest often fails live: spreads, slippage, bad data, overfitting and execution. A checklist for judging any gold EA before you trust it with money.</p><div class="bl-meta"><span>4 Nov 2026</span><span>2 min read</span></div></a></div></section></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/./"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+        <p style="margin:16px 0 0;max-width:30ch">A gold (XAUUSD) Expert Advisor for MetaTrader 5, trading live in public, 24/5.</p>
+      </div>
+      <div><h4>Watch</h4><ul><li><a href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Live stream</a></li><li><a href="https://www.youtube.com/@GoldTriEngine" rel="noopener">YouTube channel</a></li><li><a href="https://www.tiktok.com/@goldtriengine" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://t.me/+l7QyD_fRy25mNWJl" rel="noopener">Telegram channel</a></li><li><a href="/contact.html">Contact &amp; support</a></li><li><a href="/stream-bot.html">Stream software</a></li><li><a href="https://t.me/GoldTriEngine_Support" rel="noopener">Support</a></li><li><a href="https://www.myfxbook.com/portfolio/goldtriengine/12235544" rel="noopener">Myfxbook</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/pricing.html">Pricing</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/blog/">Blog &amp; Academy</a></li><li><a href="/guide.html">How to judge a gold EA</a></li><li><a href="/gold-ea-mt5.html">Gold EA for MT5</a></li><li><a href="/best-gold-ea-mt5.html">Best gold EA? 10 checks</a></li><li><a href="/goldtriengine-review.html">Review: is it legit?</a></li><li><a href="/fusion-markets-ic-markets-gold-ea.html">Fusion and IC Markets</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/apps.html">Get the app</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+    </div>
+    <p class="risk">© 2026 GoldTriEngine · Built by Yelias · Contact: <a href="/contact.html">contact page</a> or Telegram <a href="https://t.me/GoldTriEngine_Support">@GoldTriEngine_Support</a><br>
+    Trading involves substantial risk of loss. Nothing on this site is financial advice, a trade signal or a promise of profit. Backtest results are simulated, and past results do not guarantee future results. Broker links on this site are affiliate links. The stream's voice host is AI-generated.</p>
+  </div>
+</footer>
+<a class="fab" href="https://t.me/GoldTriEngine_Support" rel="noopener" aria-label="Message GoldTriEngine on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM8.9 14.1l9.8-6.2c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.5z"/></svg><span>Contact us</span></a>
+<script src="/site.js?v=20261021app5" defer></script><script src="/pwnav.js?v=20261130ln" defer></script><script src="/growth.js?v=20261130ln" defer></script>
+<script src="/wow.js?v=20261130ln" defer></script>
+<script src="/chat.js?v=20261130ln" defer></script>
+<script src="/pub-ds-page.js?v=3" defer></script><script src="/partner-track.js?v=20261102p1" defer></script><script src="/pub-wow.js?v=10" defer></script>
+<script src="/pub-social.js?v=2" defer></script><script src="/blog.js?v=20261108bl4" defer></script>
+<script src="/blog-pro.js?v=20261108bl4" defer></script>
+</body>
+</html>
