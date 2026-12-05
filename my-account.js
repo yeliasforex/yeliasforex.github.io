@@ -96,6 +96,8 @@
   }
   function demoData() {
     const d = n => new Date(Date.now() + n * 864e5).toISOString();
+    const fresh = new URLSearchParams(location.search).has('new');        // ?demo=1&new=1 shows a brand-new account with no licence
+    if (fresh) return {profile: {email: 'amina@example.com', telegram_chat_id: null, notify_prefs: {}}, licenses: [], statuses: [], plans: gte.fallbackPlans.map((p, i) => ({...p, sort: i, active: true})), catalog: [], orders: [], settings: {salesOpen: true}, notices: []};
     return {profile: {email: 'amina@example.com', telegram_chat_id: null, notify_prefs: {}},
       licenses: [{id: '1', key: 'GTE-7QK2-XM9A-D4PF', plan_id: 'investor', status: 'active', activated_at: d(-30), expires_at: d(335), bound_account: 51234567, bound_broker: 'IC Markets', bound_is_demo: false, extra_allowance_usd: 0}, {id: '2', key: 'GTE-NEW1-ABCD-EFGH', plan_id: 'tycoon', status: 'unused', activated_at: null, expires_at: null, bound_account: null, bound_broker: null, bound_is_demo: false, extra_allowance_usd: 0}],
       statuses: [{license_id: '1', online: true, last_heartbeat: d(-0.002), balance: 6120.4, equity: 6188.9, open_positions: 2, engine_state: 'IN TRADE', positions: [{engine:'Alpha',dir:-1,lots:0.03,entry:3928.76,now:3920.10,stop:3918.40,opened:Math.floor(Date.now()/1000)-7800,pl:31.20},{engine:'Gamma',dir:1,lots:0.01,entry:3924.61,now:3920.10,stop:3904.80,opened:Math.floor(Date.now()/1000)-2100,pl:-6.40}], funded_usd: 5900, over_limit: true, ea_version: '1.08', problems: ['OVER_LIMIT', 'TELEGRAM_NOT_CONNECTED']}],
@@ -192,7 +194,7 @@
     if (AS) parts.push(`<div class="msg" style="border-color:var(--gold);color:var(--gold);margin-bottom:12px"><b>Admin view.</b> This is ${esc(S.profile.email || 'this customer')}'s account exactly as they see it. Read-only: nothing here can be changed.${INJ ? '' : ' <a href="admin/" style="color:inherit;text-decoration:underline">Back to admin</a>'}</div>`);
     if (AS && !S.licenses.length) { parts.push('<div class="panel"><h2>Not found</h2><p class="sub">No such license, or this login is not a verified admin.</p></div>'); A.innerHTML = parts.join(''); return; }
     for (const o of S.orders.filter(o => o.status === 'pending' || o.status === 'paid_claimed')) parts.push(`<div id="ord-${o.id}">` + orderPanel(o) + '</div>');
-    if (!lic) { parts.push(emptyPanel(), claimPanel(), ordersPanel()); A.innerHTML = parts.join(''); wire(); return; }
+    if (!lic) { if (window.gteStart) parts.push(gteStart.html(S), ordersPanel()); else parts.push(emptyPanel(), claimPanel(), ordersPanel()); A.innerHTML = parts.join(''); wire(); if (window.gteStart) gteStart.mount(A, S); return; }
     let trades = []; try { trades = await tradesFor(lic.id); } catch (e) { toast('Could not load your trades: ' + e.message, true); }
     let pending = []; try { pending = await pendingFor(lic.id); } catch (e) {}
     let eqlog = []; try { eqlog = await eqLogFor(lic.id); } catch (e) {}
