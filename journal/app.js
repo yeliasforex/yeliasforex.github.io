@@ -150,7 +150,7 @@ function habitCard(view, rep) {
   const rows = rep.rows.map(r => { const v = r.net ?? r.totalR ?? 0; return { key: r.rule, label: r.name, value: v, tone: v > 0 ? 'risk' : null, text: amount(r.net, r.totalR),
     sub: `${plural(r.n, 'trade')}${r.avgR != null ? ` · ${rr(r.avgR)} each` : ''}${r.worstR != null ? ` · worst ${rr(r.worstR)}` : ''}${v > 0 ? ' · paid, still risky' : ''}` }; });
   const c = rep.clean;
-  return card('What mistakes cost', `${c.avgR != null ? `<p class="baseline">Compare with your clean trades: <b class="${tone(c.avgR)}">${rr(c.avgR)}</b> each, from ${c.n}.</p>` : ''}` + bars(rows, { act: 'rule' }) + outcomes(view.flags) +
+  return card('What mistakes cost', `${c.avgR != null ? `<p class="baseline">Compare with your clean trades: <b class="${tone(c.avgR)}">${rr(c.avgR)}</b> each, from ${c.n}.</p>` : ''}` + bars(rows.slice(0, 5), { act: 'rule' }) + (rows.length > 5 ? `<details class="more-rows"><summary>Show ${rows.length - 5} more</summary>${bars(rows.slice(5), { act: 'rule' })}</details>` : '') + outcomes(view.flags) +
     '<p class="note">A trade with two flags appears in both rows. An amber total is what those trades earned; it does not show the habit helps. These are associations, not what would have happened otherwise.</p>',
     { aside: rep.flagged.n ? `<button class="link" data-act="allflagged">${plural(rep.flagged.n, 'flagged trade')}</button>` : '' });
 }
@@ -197,9 +197,15 @@ function home() {
     ['Largest fall', st.money ? money(st.maxDrawdown, false) : rr(st.maxDrawdown), '', 'losses', ''],
     ['Longest losing run', st.maxLossStreak, '', 'losses', cmp('maxLossStreak', x => x, -1)]]
     .map(([k, text, cl, key, d]) => `<button class="tile" data-act="tiles" data-key="${key}"><small>${k}</small><b class="${cl}">${esc(text)}</b>${d}${k === 'Net result' ? spark(st.curve) : k === 'Win rate' ? donut(st.winRate) : ''}</button>`).join('')}</div>${was ? `<p class="note">Arrows compare with the ${S.period} days before.</p>` : ''}` : `<div class="empty">No closed trades ${spanText()}.</div>`, { cls: 'wide results' });
-  const recent = card('Latest trades', a.trades.length ? `<div class="list">${[...a.trades].reverse().slice(0, 6).map(tradeRow).join('')}</div>` : '<div class="empty">No trades yet.</div>', { aside: '<button class="link" data-act="go" data-key="trades">All trades</button>', cls: 'wide' });
+  const recent = card('Latest trades', a.trades.length ? `<div class="list">${[...a.trades].reverse().slice(0, 5).map(tradeRow).join('')}</div>` : '<div class="empty">No trades yet.</div>', { aside: '<button class="link" data-act="go" data-key="trades">All trades</button>', cls: 'wide' });
   const brief = S.mode === 'upload' || S.mode === 'share' ? '' : X.coachCard();
-  return `${hero}${bar}<div class="grid tight">${tiles}</div>${brief ? `<div class="grid">${brief}</div>` : ''}<div class="grid">${habitCard(v, rep)}${foc}${curve}${recent}${askCard()}</div>`;
+  const sect = (t, sub) => `<div class="sect reveal"><h2>${t}</h2>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  return `${hero}${bar}<div class="grid tight">${tiles}</div>
+    <div class="grid duo">${recent.replace('card reveal wide', 'card reveal')}${foc}</div>
+    ${brief ? `<div class="grid">${brief}</div>` : ''}
+    ${sect('Go deeper', 'what your habits cost and how you really trade')}
+    <div class="grid duo">${habitCard(v, rep)}${curve.replace('card reveal wide', 'card reveal')}</div>
+    <div class="grid">${askCard()}</div>`;
 }
 
 // ---------- patterns ----------
