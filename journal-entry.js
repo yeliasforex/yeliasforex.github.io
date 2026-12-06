@@ -1,46 +1,155 @@
-// My account: the Auto Journal card. Shown to every signed-in user, licensed or not.
-// Load after my-account.js:  <script src="journal-entry.js" defer></script>
+/* My account hub: ONE header with a product switcher (My EA / Journal / Partner) and a Journal panel that replaces the old journal card.
+   - The switcher is always there, for everyone, so nobody has to guess where things are.
+   - The first screen is chosen by what the person has: licence -> My EA; journal only -> Journal; both -> the one used last.
+   - The Journal panel shows a live, animated picture of their own trading (habit score ring + equity curve) or, if they have not
+     connected yet, a sample of what they will get.
+   Loaded after my-account.js:  <script src="journal-entry.js" defer></script>  (uses the site's own sign-in) */
 (function () {
-  var A = document.getElementById('acct'); if (!A || !window.gte) return;
-  var DEMO = gte.DEMO, data;
-  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]; }); };
+  var A = document.getElementById('acct'), BAR = document.querySelector('.ma-bar'); if (!A || !BAR || !window.gte) return;
+  var DEMO = gte.DEMO, KEY = 'gte_hub', S = { accounts: null, plan: null, licence: null, view: null, partner: null };
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var ago = function (t) { if (!t) return 'not yet'; var m = Math.round((Date.now() - new Date(t)) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago'; };
+  var live = function (a) { return a.last_seen && Date.now() - new Date(a.last_seen) < 15 * 60000; };
+
   var css = document.createElement('style');
-  css.textContent = '#jxa{position:relative;display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:16px 18px;margin-bottom:14px;border-radius:18px;text-decoration:none;color:inherit;overflow:hidden;' +
-    'background:linear-gradient(120deg,color-mix(in srgb,#22D3EE 12%,var(--panel)),color-mix(in srgb,#7C5CF5 12%,var(--panel)));border:1px solid color-mix(in srgb,#7C5CF5 30%,var(--line-2));transition:transform .2s,box-shadow .2s}' +
-    '#jxa:hover{transform:translateY(-2px);box-shadow:0 14px 30px -18px rgba(90,70,220,.6)}' +
-    '#jxa .jxa-i{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff}' +
-    '#jxa .jxa-i svg{width:24px;height:24px}#jxa .jxa-t{flex:1;min-width:190px;display:flex;flex-direction:column;gap:3px}' +
-    '#jxa .jxa-t b{font-size:1.02rem}#jxa .jxa-t b em{font-style:normal;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff}' +
-    '#jxa .jxa-t span{color:var(--muted);font-size:.88rem;line-height:1.45}' +
-    '#jxa .jxa-acc{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}#jxa .jxa-acc i{font-style:normal;font-size:.8rem;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--ink,#888) 7%,transparent)}' +
-    '#jxa .jxa-acc i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#9aa3b5}#jxa .jxa-acc i.on::before{background:#2fd39a;box-shadow:0 0 0 3px rgba(47,211,154,.18)}' +
-    '#jxa .jxa-l{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:2px;background:rgba(47,211,154,.16);color:#15936a}#jxa .jxa-l.warn{background:rgba(224,160,40,.18);color:#b07a10}#jxa .jxa-l.bad{background:rgba(230,80,80,.16);color:#c03030}' +
-    '#jxa .jxa-b{display:flex;gap:8px;flex-wrap:wrap}';
+  css.textContent =
+    '.hub-sw{order:3;flex:1 1 100%;display:flex;gap:4px;padding:4px;border-radius:16px;background:color-mix(in srgb,var(--fg,#16192b) 7%,transparent);margin-top:2px}' +
+    '.hub-sw a,.hub-sw button{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;border:0;border-radius:12px;background:transparent;color:var(--fg-2,inherit);font:600 .9rem/1.1 var(--sans,inherit);text-decoration:none;cursor:pointer;position:relative;transition:background .25s,color .25s,transform .2s,box-shadow .25s}' +
+    '.hub-sw svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
+    '.hub-sw a:hover,.hub-sw button:hover{background:color-mix(in srgb,var(--fg,#16192b) 8%,transparent)}' +
+    '.hub-sw .on{color:#fff;background:linear-gradient(135deg,#4f7df0,#7c5cf5);box-shadow:0 8px 18px -10px rgba(91,70,230,.8)}.hub-sw .on.jr{background:linear-gradient(135deg,#22b8d4,#7c5cf5)}' +
+    '.hub-sw i{font-style:normal;font-size:.66rem;font-weight:800;padding:2px 6px;border-radius:99px;background:#1f9d6b;color:#fff;line-height:1}.hub-sw i.dot{width:8px;height:8px;padding:0;background:#2fd39a;box-shadow:0 0 0 3px rgba(47,211,154,.25)}.hub-sw i.free{background:linear-gradient(135deg,#22d3ee,#7c5cf5)}' +
+    '.ma-bar[data-hub=journal] .ma-quick{display:none}' +
+    '@media(max-width:520px){.hub-sw a,.hub-sw button{flex-direction:column;gap:4px;padding:8px 4px;font-size:.74rem}.hub-sw i{position:absolute;top:4px;right:6px}}' +
+    '#acct[data-hub=journal]>:not(#jxp){display:none!important}#acct[data-hub=ea]>#jxp{display:none}#acct>#jxp{grid-column:1/-1!important}' +
+    '#jxp{margin-bottom:16px;animation:jxIn .5s both}@keyframes jxIn{from{opacity:0;transform:translateY(10px)}}' +
+    '.jx-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:center;padding:26px 28px;border-radius:26px;color:#e9eeff;background:radial-gradient(120% 140% at 0% 0%,#1d2a63 0%,#101636 55%,#0b1026 100%);border:1px solid rgba(124,92,245,.35);box-shadow:0 30px 70px -40px rgba(60,50,200,.7)}' +
+    '.jx-hero::before,.jx-hero::after{content:"";position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;pointer-events:none}.jx-hero::before{width:260px;height:260px;background:#22b8d4;left:-90px;bottom:-130px}.jx-hero::after{width:260px;height:260px;background:#7c5cf5;right:-80px;top:-120px;animation:jxFloat 9s ease-in-out infinite alternate}' +
+    '@keyframes jxFloat{to{transform:translate(-40px,30px)}}.jx-hero>*{position:relative;z-index:1}' +
+    '.jx-ring{position:relative;width:150px;height:150px}.jx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.jx-ring .bg{fill:none;stroke:rgba(255,255,255,.12);stroke-width:11}.jx-ring .fg{fill:none;stroke:url(#jxg);stroke-width:11;stroke-linecap:round;stroke-dasharray:0 999;transition:stroke-dasharray 1.4s cubic-bezier(.2,.8,.2,1)}' +
+    '.jx-ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.jx-ring b{font-size:2.3rem;line-height:1;letter-spacing:-.02em}.jx-ring small{font-size:.72rem;opacity:.75;margin-top:4px;text-transform:uppercase;letter-spacing:.08em}' +
+    '.jx-mid h2{margin:0 0 6px;font-size:1.4rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jx-pill{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:99px;background:rgba(47,211,154,.2);color:#6ff0c0}.jx-pill.warn{background:rgba(224,160,40,.22);color:#ffd27a}.jx-pill.bad{background:rgba(230,80,80,.22);color:#ff9a9a}.jx-pill.new{background:linear-gradient(135deg,#22d3ee,#7c5cf5);color:#fff}' +
+    '.jx-mid p{margin:0 0 14px;opacity:.82;line-height:1.5;max-width:52ch}.jx-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.jx-stats div{min-width:96px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}.jx-stats b{display:block;font-size:1.25rem}.jx-stats span{font-size:.74rem;opacity:.7}' +
+    '.jx-acc{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.jx-acc i{font-style:normal;font-size:.8rem;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.09)}.jx-acc i::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#8b93ad}.jx-acc i.on::before{background:#2fd39a;box-shadow:0 0 0 3px rgba(47,211,154,.25);animation:jxPulse 2s infinite}.jx-acc i.lic{background:rgba(124,92,245,.3)}' +
+    '@keyframes jxPulse{70%{box-shadow:0 0 0 8px transparent}}.jx-cta{display:flex;flex-wrap:wrap;gap:10px}.jx-cta a{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:14px;font-weight:700;font-size:.92rem;text-decoration:none;transition:transform .2s,box-shadow .2s}' +
+    '.jx-cta a:hover{transform:translateY(-2px)}.jx-cta .main{color:#06231a;background:linear-gradient(135deg,#34e0a1,#22b8d4);box-shadow:0 12px 26px -14px rgba(34,224,161,.9)}.jx-cta .ghost{color:#e9eeff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}' +
+    '.jx-spark{position:relative;min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}.jx-spark svg{width:100%;height:140px;overflow:visible}.jx-spark .ln{fill:none;stroke:url(#jxl);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:jxDraw 2.2s .25s cubic-bezier(.3,.7,.2,1) forwards}' +
+    '@keyframes jxDraw{to{stroke-dashoffset:0}}.jx-spark .ar{fill:url(#jxa);opacity:0;animation:jxFade 1s 1.6s forwards}@keyframes jxFade{to{opacity:1}}.jx-spark .dt{opacity:0;animation:jxFade .4s 2.3s forwards}.jx-spark .dt circle.ring{animation:jxPing 2s 2.5s infinite}@keyframes jxPing{0%{r:5;opacity:.9}100%{r:16;opacity:0}}' +
+    '.jx-spark .gd{stroke:rgba(255,255,255,.08)}.jx-spark figcaption{font-size:.76rem;opacity:.7;display:flex;justify-content:space-between;margin-top:6px}' +
+    '.jx-chip{position:absolute;right:0;top:0;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:14px;font-size:.78rem;background:rgba(255,92,92,.16);border:1px solid rgba(255,92,92,.4);animation:jxChip 8s 3s infinite both}@keyframes jxChip{0%,6%{opacity:0;transform:translateY(-8px)}12%,72%{opacity:1;transform:none}80%,100%{opacity:0;transform:translateY(-8px)}}' +
+    '.jx-steps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}.jx-steps li{display:flex;gap:8px;align-items:center;font-size:.85rem;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08)}.jx-steps b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.72rem;background:linear-gradient(135deg,#22d3ee,#7c5cf5)}' +
+    '@media(max-width:900px){.jx-hero{grid-template-columns:1fr;gap:18px;padding:20px 18px;border-radius:22px}.jx-ring{margin:0 auto}.jx-spark{min-height:150px}}' +
+    '@media(prefers-reduced-motion:reduce){#jxp *,#jxp{animation:none!important;transition:none!important}.jx-spark .ln{stroke-dashoffset:0}.jx-spark .ar,.jx-spark .dt{opacity:1}.jx-chip{opacity:1}}';
   document.head.appendChild(css);
-  var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="m8 13 3-3 2 2 3-4"/></svg>';
-  function html() {
-    var list = (data && data.accounts) || [];
-    if (!list.length) return '<span class="jxa-i">' + icon + '</span><span class="jxa-t"><b>Auto Journal<em>NEW</em></b><span>Free for your first year. Every MT5 trade recorded, graded and explained, with revenge-trade alerts.</span></span><span class="btn sm mint">Start free</span>';
-    var trades = list.reduce(function (n, a) { return n + (a.trades || 0); }, 0), p = data.plan, lvl = '';
-    if (p) lvl = p.paused ? '<em class="jxa-l bad">Paused</em>' : p.tier === 'basic' ? '<em class="jxa-l warn">Basic</em>' : '<em class="jxa-l">' + (p.src === 'trial' ? 'Pro · free year' : 'Pro') + '</em>';
-    var when = p && p.tier !== 'basic' && p.ends ? (p.days_left <= 30 ? ' · Pro ends in ' + p.days_left + ' days' : ' · until ' + new Date(p.ends * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })) : p && p.tier === 'basic' ? ' · recording only' : '';
-    return '<span class="jxa-i">' + icon + '</span><span class="jxa-t"><b>Auto Journal' + lvl + '</b><span>' + trades + ' trades journaled across ' + list.length + (list.length > 1 ? ' accounts' : ' account') + when + '</span><span class="jxa-acc">' +
-      list.slice(0, 4).map(function (a) { var live = a.last_seen && Date.now() - new Date(a.last_seen) < 15 * 60000; return '<i class="' + (live ? 'on' : '') + '" title="' + (live ? 'Connected now' : 'Last seen ' + ago(a.last_seen)) + '">' + esc(a.name || a.login) + (a.ea_licensed ? ' &middot; EA licence' : '') + ' &middot; ' + (live ? 'live' : ago(a.last_seen)) + '</i>'; }).join('') +
-      '</span></span>' + (p && (p.tier === 'basic' || (p.days_left != null && p.days_left <= 30)) ? '<span class="jxa-b"><span class="btn sm" data-plan>' + (p.tier === 'basic' ? 'Get Pro' : 'Keep Pro') + '</span><span class="btn sm mint">Open journal</span></span>' : '<span class="btn sm mint">Open journal</span>');
+
+  var ic = {
+    ea: '<svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg>',
+    jr: '<svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="m8 13 3-3 2 2 3-4"/></svg>',
+    pt: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.5a3 3 0 0 1 0 5.7M18 20a5.4 5.4 0 0 0-2.6-4.6"/></svg>'
+  };
+  var SW = document.createElement('div'); SW.className = 'hub-sw'; SW.setAttribute('role', 'tablist'); SW.setAttribute('aria-label', 'Your products');
+  BAR.appendChild(SW);
+  function paintSwitch() {
+    var v = S.view || 'ea', acc = S.accounts || [], any = acc.some(live), pe = window.GTE_PE, pt = S.partner || (pe && (pe.status === 'active' || pe.status === 'paused') ? pe : null);
+    SW.innerHTML =
+      '<button type="button" role="tab" data-hub="ea" class="' + (v === 'ea' ? 'on' : '') + '" aria-selected="' + (v === 'ea') + '" title="Your GoldTriEngine EA: licenses, results, orders">' + ic.ea + '<span>My EA</span></button>' +
+      '<button type="button" role="tab" data-hub="journal" class="jr ' + (v === 'journal' ? 'on' : '') + '" aria-selected="' + (v === 'journal') + '" title="Your automatic trading journal">' + ic.jr + '<span>Journal</span>' + (acc.length ? (any ? '<i class="dot" title="Connected"></i>' : '') : '<i class="free">FREE</i>') + '</button>' +
+      '<a role="tab" class="pt" href="' + (pt ? 'partner.html' : 'partners.html') + '" title="' + (pt ? 'Your partner dashboard' : 'Earn by sharing GoldTriEngine') + '">' + ic.pt + '<span>Partner</span></a>';
+    BAR.dataset.hub = v; A.dataset.hub = v;
+    SW.querySelectorAll('[data-hub]').forEach(function (b) { b.onclick = function () { choose(b.dataset.hub, true); }; });
   }
-  function place() {
-    if (!data || A.querySelector('#jxa') || !A.firstChild) return;
-    var a = document.createElement('a'); a.id = 'jxa'; a.href = 'journal/'; a.innerHTML = html();
-    a.addEventListener('click', function (e) { if (e.target.closest('[data-plan]')) { e.preventDefault(); location.href = 'journal/#plan'; } });
-    var pe = A.querySelector('#pe'); A.insertBefore(a, pe ? pe.nextSibling : A.firstChild);
+  function choose(v, remember) { S.view = v; if (remember) { try { localStorage.setItem(KEY, v); } catch (e) {} } paintSwitch(); if (v === 'journal') place(); }
+
+  var P = document.createElement('section'); P.id = 'jxp';
+  function place() { if (!A.contains(P)) A.insertBefore(P, A.firstChild); }
+  new MutationObserver(function () { if (S.accounts) place(); }).observe(A, { childList: true });
+  var cacheViz = null;
+  async function vizData(list) {
+    if (cacheViz) return cacheViz;
+    var E = await import('./journal/engine.js'), now = Math.floor(Date.now() / 1000), d, real = false;
+    var withTrades = (list || []).filter(function (a) { return a.trades > 0; })[0];
+    if (withTrades && !DEMO) { try { var sb = await gte.client(), r = await sb.rpc('journal_data', { p_acc: withTrades.id, p_limit: 600 }); if (!r.error && r.data && r.data.trades && r.data.trades.length) { d = r.data; real = true; } } catch (e) {} }
+    if (!d) { var D = await import('./journal/demo.js'); d = D.demoData(now); }
+    var a = E.analyze(d, { now: now }), closed = a.trades.filter(function (t) { return t.close_time != null; }).sort(function (x, y) { return x.close_time - y.close_time; }).slice(-60);
+    var money = closed.every(function (t) { return t.net != null; }), run = 0, pts = closed.map(function (t) { run += money ? t.net : (t.r || 0); return run; });
+    var dayStart = now - (now % 86400), todays = a.trades.filter(function (t) { return t.open_time >= dayStart && t.source !== 'ea'; }), wins = closed.filter(function (t) { return (t.net != null ? t.net : t.r) > 0; }).length;
+    cacheViz = { real: real, score: Math.round(a.score), pts: pts, money: money, n: a.trades.length, today: todays.length, flagsToday: a.flags.filter(function (f) { return f.at >= dayStart && (f.level === 'warning' || f.level === 'urgent'); }).length, win: closed.length ? Math.round(100 * wins / closed.length) : null, net: run };
+    return cacheViz;
   }
-  new MutationObserver(place).observe(A, { childList: true });
-  (async function () {
-    if (DEMO) data = { plan: { tier: 'pro', src: 'trial', days_left: 12, ends: Math.round(Date.now() / 1000 + 12 * 86400) }, accounts: [{ name: 'IC Markets live', trades: 214, last_seen: new Date(Date.now() - 3e5).toISOString() }, { name: 'Demo', trades: 41, last_seen: new Date(Date.now() - 2 * 864e5).toISOString() }] };
-    else { try { var sb = await gte.client(), s = await gte.session(); if (!s) return; var r = await sb.rpc('journal_accounts_list'); data = r.error ? { accounts: [] } : r.data;
-      if (data.accounts && data.accounts.length) { var pm = await sb.rpc('journal_plan_me'); if (!pm.error) data.plan = pm.data; } } catch (e) { data = { accounts: [] }; } }
-    place();
-  })();
-  // the shortcut row is built by account-fx.js: add ['journal/', 'Journal', 'jr'] to SHORT and ICON.jr there
+
+  function spark(pts) {
+    if (!pts || pts.length < 2) return '<p style="opacity:.7">Your curve appears with your first trades.</p>';
+    var w = 320, h = 140, min = Math.min.apply(null, pts), max = Math.max.apply(null, pts), span = (max - min) || 1, n = pts.length;
+    var X = function (i) { return 8 + i * (w - 16) / (n - 1); }, Y = function (v) { return h - 14 - (v - min) / span * (h - 34); };
+    var d = pts.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' '), lx = X(n - 1), ly = Y(pts[n - 1]);
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="Equity curve of your recent trades"><defs><linearGradient id="jxl" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#9d84f0"/></linearGradient>' +
+      '<linearGradient id="jxa" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7c5cf5" stop-opacity=".45"/><stop offset="1" stop-color="#7c5cf5" stop-opacity="0"/></linearGradient></defs>' +
+      [1, 2, 3].map(function (k) { return '<line class="gd" x1="0" x2="' + w + '" y1="' + (k * h / 4) + '" y2="' + (k * h / 4) + '"/>'; }).join('') +
+      '<path class="ar" d="' + d + ' L' + lx.toFixed(1) + ' ' + (h - 4) + ' L8 ' + (h - 4) + ' Z"/><path class="ln" pathLength="1" d="' + d + '"/>' +
+      '<g class="dt"><circle class="ring" cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="5" fill="none" stroke="#9d84f0" stroke-width="2"/><circle cx="' + lx.toFixed(1) + '" cy="' + ly.toFixed(1) + '" r="5.5" fill="#fff" stroke="#7c5cf5" stroke-width="3"/></g></svg>';
+  }
+  function ring(score) {
+    var c = 2 * Math.PI * 62;
+    return '<div class="jx-ring"><svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="jxg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#34e0a1"/><stop offset="1" stop-color="#22b8d4"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" data-len="' + (c * score / 100).toFixed(1) + '" data-c="' + c.toFixed(1) + '"/></svg><div class="c"><b data-count="' + score + '">0</b><small>Habit score</small></div></div>';
+  }
+  function animate(root) {
+    var f = root.querySelector('.fg'); if (f) setTimeout(function () { f.style.strokeDasharray = f.dataset.len + ' ' + f.dataset.c; }, 60);
+    root.querySelectorAll('[data-count]').forEach(function (el) {
+      var to = +el.dataset.count, t0 = performance.now(), dur = 1300; if (reduce) { el.textContent = to; return; }
+      (function step(t) { var k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); })(t0);
+    });
+  }
+
+  async function render() {
+    var acc = S.accounts || [], p = S.plan, v = null, has = acc.length > 0, anyLive = acc.some(live), synced = acc.some(function (a) { return a.trades > 0; });
+    try { v = await vizData(acc); } catch (e) { v = null; }
+    var sample = !v || !v.real, score = v ? v.score : 85, pts = v ? v.pts : [];
+    var pill = !has ? '<span class="jx-pill new">FREE for your first year</span>' : p && p.paused ? '<span class="jx-pill bad">Paused</span>' : p && p.tier === 'basic' ? '<span class="jx-pill warn">Basic</span>' : '<span class="jx-pill">' + (p && p.src === 'trial' ? 'Pro · free year' : 'Pro') + '</span>';
+    var money = v && v.money ? function (n) { return (n < 0 ? '-' : n > 0 ? '+' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US'); } : function (n) { return (n < 0 ? '-' : '+') + Math.abs(n).toFixed(1) + 'R'; };
+    var title, text, body, cta;
+    if (!has) {
+      title = 'Your trading, recorded and explained';
+      text = S.licence ? 'Your GoldTriEngine EA already reports its own trades. The journal is for the trades you place yourself: it records them automatically, grades each one, warns you about revenge trading and shows what each habit costs. Free for your first year.'
+        : 'Connect MetaTrader 5 once and every trade records itself: graded, replayed and explained, with a warning when a habit starts to cost you. Free for your first year, no typing.';
+      body = '<ul class="jx-steps"><li><b>1</b>Connect MT5</li><li><b>2</b>Trade as usual</li><li><b>3</b>See what your habits cost</li></ul>';
+      cta = '<a class="main" href="journal/#setup">Connect MetaTrader 5 &rarr;</a><a class="ghost" href="journal/">See a sample journal</a>';
+    } else if (!synced) {
+      title = 'Waiting for your first trade';
+      text = 'Your connection is ready. Open MetaTrader 5, start the GTE Journal program and the first trades appear here by themselves.';
+      body = '<div class="jx-acc">' + acc.slice(0, 4).map(function (a) { return '<i class="' + (live(a) ? 'on' : '') + '">' + esc(a.name || a.login) + ' · ' + (live(a) ? 'connected' : 'not connected yet') + '</i>'; }).join('') + '</div>';
+      cta = '<a class="main" href="journal/#setup">Finish connecting &rarr;</a><a class="ghost" href="journal/">Open the journal</a>';
+    } else {
+      title = 'Auto Journal';
+      text = anyLive ? 'Your trades are being recorded automatically. This is how you traded recently.' : 'Your journal is up to date. Start MetaTrader 5 and new trades appear by themselves.';
+      var stats = '<div class="jx-stats"><div><b data-count="' + acc.reduce(function (n, a) { return n + (a.trades || 0); }, 0) + '">0</b><span>trades recorded</span></div><div><b>' + (v ? v.today + ' · ' + v.flagsToday : '-') + '</b><span>today: trades · warnings</span></div><div><b>' + (v && v.win != null ? v.win + '%' : '-') + '</b><span>won, last ' + (v ? Math.min(60, v.pts.length) : 0) + '</span></div></div>';
+      body = stats + '<div class="jx-acc">' + acc.slice(0, 4).map(function (a) { return '<i class="' + (live(a) ? 'on' : '') + (a.ea_licensed ? ' lic' : '') + '" title="' + (live(a) ? 'Connected now' : 'Last seen ' + ago(a.last_seen)) + '">' + esc(a.name || a.login) + (a.ea_licensed ? ' · EA licence' : '') + ' · ' + (live(a) ? 'live' : ago(a.last_seen)) + '</i>'; }).join('') + '</div>';
+      var keep = p && (p.tier === 'basic' || (p.days_left != null && p.days_left <= 30));
+      cta = '<a class="main" href="journal/">Open my journal &rarr;</a><a class="ghost" href="journal/#setup">Connect another account</a>' + (keep ? '<a class="ghost" href="journal/#plan">' + (p.tier === 'basic' ? 'Get Pro' : 'Keep Pro · ' + p.days_left + ' days left') + '</a>' : '');
+    }
+    var caption = sample ? '<span>Sample data</span><span>what you will see</span>' : '<span>Your last ' + v.pts.length + ' trades</span><span>' + money(v.net) + '</span>';
+    P.innerHTML = '<div class="jx-hero">' + ring(score) + '<div class="jx-mid"><h2>' + esc(title) + ' ' + pill + '</h2><p>' + esc(text) + '</p>' + body + '<div class="jx-cta">' + cta + '</div></div>' +
+      '<figure class="jx-spark" style="margin:0">' + (sample || (v && v.flagsToday) ? '<div class="jx-chip" aria-hidden="true"><span>&#9888;</span><span>' + (sample ? 'Revenge trade caught' : v.flagsToday + ' habit warning' + (v.flagsToday > 1 ? 's' : '') + ' today') + '</span></div>' : '') + spark(pts) + '<figcaption>' + caption + '</figcaption></figure></div>';
+    animate(P);
+  }
+
+  async function load() {
+    var acc = [], plan = null;
+    if (DEMO) { acc = [{ id: 'd1', name: 'IC Markets live', trades: 214, last_seen: new Date(Date.now() - 3e5).toISOString(), ea_licensed: true }, { id: 'd2', name: 'Prop challenge', trades: 41, last_seen: new Date(Date.now() - 2 * 864e5).toISOString() }]; plan = { tier: 'pro', src: 'trial', days_left: 12 }; S.licence = true; var q = new URLSearchParams(location.search); if (q.get('hub') === 'new') { acc = []; S.licence = false; } else if (q.get('hub') === 'eaonly') { acc = []; } else if (q.get('hub') === 'jronly') { S.licence = false; } }
+    else {
+      try {
+        var sb = await gte.client(), s = await gte.session(); if (!s) return;
+        var r = await sb.rpc('journal_accounts_list'); acc = r.error ? [] : (r.data.accounts || []);
+        if (acc.length) { var pm = await sb.rpc('journal_plan_me'); if (!pm.error) plan = pm.data; }
+        var l = await sb.from('licenses').select('id').limit(1); S.licence = !!(l.data && l.data.length);
+      } catch (e) { acc = []; }
+    }
+    S.accounts = acc; S.plan = plan;
+    var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
+    var first = /tab=|go=/.test(location.hash) ? 'ea' : /hub=journal/.test(location.hash) ? 'journal' : (!S.licence && acc.length) ? 'journal' : (S.licence && !acc.length) ? 'ea' : (saved === 'journal' || saved === 'ea') ? saved : 'ea';
+    paintSwitch(); choose(first, false); place(); render();
+  }
+  addEventListener('hashchange', function () { if (/tab=|go=/.test(location.hash) && S.view === 'journal') choose('ea', false); });
+  document.addEventListener('gte-partner', function () { S.partner = window.GTE_PE && (window.GTE_PE.status === 'active' || window.GTE_PE.status === 'paused') ? window.GTE_PE : null; paintSwitch(); });
+  paintSwitch(); load();
 })();
