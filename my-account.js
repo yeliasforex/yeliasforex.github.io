@@ -43,7 +43,7 @@
     if (!AS) {                                              // an admin reaches every customer's rows: show only the signed-in user's own licenses and orders
       const own = UID ? licenses.filter(l => l.owner_user_id === UID) : licenses, ids = new Set(own.map(l => l.id));
       return {profile, licenses: own, statuses: statuses.filter(x => ids.has(x.license_id)), plans, catalog,
-              orders: UID ? orders.filter(o => o.user_id === UID || ids.has(o.license_id)) : orders, settings, notices};
+              orders: UID ? orders.filter(o => o.product !== 'journal').filter(o => o.user_id === UID || ids.has(o.license_id)) : orders, settings, notices};
     }
     // Admin view: the database lets an admin (signed in and verified with the Telegram code) read everything; show just this one customer's license
     const lic = licenses.filter(l => l.id === AS), owner = lic[0] && lic[0].owner_user_id;

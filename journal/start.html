@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free automatic MT5 trading journal that catches revenge trading | GoldTriEngine</title>
+<meta name="description" content="A free first-year trading journal for MetaTrader 5. No typing: it records every trade, warns about revenge trading, tilt and missing stops, and shows what each habit cost.">
+<link rel="canonical" href="https://goldtriengine.com/journal/start.html">
+<meta property="og:title" content="Your journal writes itself, and shows what your mistakes cost">
+<meta property="og:description" content="Free for the first year. Read-only: it cannot place or close trades.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="journal.css">
+<style>
+.land{max-width:1040px}
+.pitch{text-align:center;padding:44px 12px 20px}.pitch h1{font-size:clamp(30px,5.4vw,54px);max-width:16ch;margin:0 auto 16px;text-wrap:balance}
+.pitch h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pitch p{font-size:18px;color:var(--soft);max-width:56ch;margin:0 auto 22px}.pitch .row{justify-content:center}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}.three .card{margin:0}.three h2{margin-bottom:8px;font-size:18px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-weight:800;margin-bottom:12px}
+.demo{margin-top:22px;text-align:left}.demo .flag{animation:rise .6s var(--ease) both}.demo .flag:nth-child(2){animation-delay:.35s}.demo .flag:nth-child(3){animation-delay:.7s}
+details.card{margin-top:10px}details.card summary{font-size:15.5px;margin:0}details.card p{margin:10px 0 0}
+h2.sec{margin:34px 0 4px;font-size:22px;text-align:center}
+@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script>try{if(/dark|night/.test(localStorage.getItem('gte_theme_v2')||''))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GoldTriEngine Auto Journal","operatingSystem":"MetaTrader 5, Web","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free for the first year"}}</script>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="top"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span><b>GoldTriEngine</b><small>Auto Journal</small></span></a><nav class="nav" aria-label="Main"></nav><a class="btn small" href="index.html#setup">Start free</a></header>
+<main class="land">
+  <section class="pitch reveal">
+    <h1>Your journal writes itself. <span>And shows what your mistakes cost.</span></h1>
+    <p>Connect MetaTrader 5 once. Every trade is recorded for you, and you are warned while a risky habit is happening. Free for your first year.</p>
+    <div class="row"><a class="btn" href="index.html#checkup">Check my report, no sign-up</a><a class="btn ghost" href="index.html">See a sample journal</a></div>
+  </section>
+  <section class="card demo reveal" aria-label="Example warnings"><header class="card-head"><h2>What a warning looks like</h2><span class="chip">example</span></header>
+    <div class="flag lv-warning"><div><b>Possible revenge trade</b><p>Opened 3 min after a loss with 2.0x your usual lot</p></div></div>
+    <div class="flag lv-urgent"><div><b>Trade without a stop</b><p>No stop 60 s after entry</p></div></div>
+    <div class="flag lv-warning"><div><b>Stop loss widened</b><p>Stop moved further from entry</p></div></div></section>
+  <section class="three">
+    <article class="card reveal"><span class="num">1</span><h2>Nothing to type</h2><p>Trades from your computer or phone arrive with risk, result, session and a price replay. Phone trades are added when MT5 on your computer is open.</p></article>
+    <article class="card reveal"><span class="num">2</span><h2>Warns in the moment</h2><p>A card panel on your MT5 chart flags revenge trades, tilt, overtrading, missing stops and your own limits. Minimise it whenever you like.</p></article>
+    <article class="card reveal"><span class="num">3</span><h2>Shows the cost and the pattern</h2><p>See each habit in money and in R, how you trade after a loss, your weak hours, and one thing to fix this week.</p></article>
+    <article class="card reveal"><span class="num">4</span><h2>Names your strategy</h2><p>Each entry is matched to a strategy from the chart and the higher timeframes. Tag it your own way whenever you like.</p></article>
+    <article class="card reveal"><span class="num">5</span><h2>Replays every trade</h2><p>Switch between timeframes, see the level behind your entry marked, and read why the trade won or lost.</p></article>
+    <article class="card reveal"><span class="num">6</span><h2>Coaches the next one</h2><p>Your own record for this hour, this wait and this trade number, plus a tracker for funded-account rules.</p></article>
+  </section>
+  <h2 class="sec">Questions</h2>
+  <details class="card"><summary>Can it trade or touch my money?</summary><p>No. The journal program has no order, close or modify function. It never asks for your MetaTrader password.</p></details>
+  <details class="card"><summary>Do I need the GoldTriEngine EA?</summary><p>No. The journal works for any MT5 trader. If you run another program on your chart, open a spare chart for the journal.</p></details>
+  <details class="card"><summary>What happens when MT5 is closed?</summary><p>Live warnings pause. When MT5 opens again, missed trades are added and marked as found later. A VPS keeps it running.</p></details>
+  <details class="card"><summary>What happens after the free year?</summary><p>Your journal stays free as <b>Basic</b>: every trade is still recorded and your full history stays. The live guard in MT5, the coach, the funded-account guard, strategy reading and replays of new trades are <b>Journal Pro</b>: $29 for 3 months or $79 a year, and $59 for the first year if you renew while your free year runs. You get reminders 30, 14 and 3 days before it ends. Nothing is charged automatically.</p></details>
+  <details class="card"><summary>Is the journal part of the EA licence?</summary><p>No. The journal is a separate product with its own free year and its own plan. It works with any MT5 account and any EA or manual trading.</p></details>
+</main>
+<footer class="foot">Behaviour alerts describe what you did. They are not trading advice, and they can be late or missed. Trading carries a high risk of loss.</footer>
+<script src="../partner-track.js" defer></script>
+</body>
+</html>

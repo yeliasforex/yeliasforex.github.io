@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Journal admin</title><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="journal.css">
+<script>try{if(/dark|night/.test(localStorage.getItem('gte_theme_v2')||''))document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+<header class="top"><a class="brand" href="index.html"><img src="icon-192.png" alt="" width="34" height="34"><span><b>GoldTriEngine</b><small>Journal admin</small></span></a></header>
+<main id="view"><div class="loading"><span></span><span></span><span></span></div></main>
+<script type="module">
+import { connect } from './api.js';
+import { bars, esc } from './charts.js';
+import { RULE_INFO } from './engine.js';
+const view = document.getElementById('view');
+const card = (title, body, cls = '') => `<section class="card reveal ${cls}"><header class="card-head"><h2>${title}</h2></header>${body}</section>`;
+const tile = (k, v, sub = '') => `<div class="tile"><small>${k}</small><b>${esc(v)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</div>`;
+try {
+  const api = await connect();
+  const s = await api.rpc('journal_admin_stats');
+  const flagged = s.flags.reduce((a, f) => a + f.total, 0), disputed = s.flags.reduce((a, f) => a + f.answered_wrong + f.answered_planned, 0);
+  view.innerHTML = `<div class="grid">${card('People', `<div class="tiles">${tile('Users', s.users)}${tile('Accounts', s.accounts, s.synced + ' have synced')}${tile('Active today', s.active_24h)}${tile('Active this week', s.active_7d)}</div>`)}
+    ${card('Gate measures', `<div class="tiles">${tile('Week-4 return', s.week4_base ? Math.round(100 * s.week4_return / s.week4_base) + '%' : '-', s.week4_base ? `${s.week4_return} of ${s.week4_base} · target 35%` : 'needs 4 weeks of users')}${tile('Flags disputed', flagged ? Math.round(100 * disputed / flagged) + '%' : '-', 'target under 15%')}${tile('Remote alerts, 24 h', s.alerts_24h)}${tile('Replay storage', s.bars_mb + ' MB', s.trades + ' trades stored')}</div>`)}
+    ${card('Flags by behaviour', s.flags.length ? bars(s.flags.map(f => ({ key: f.rule, label: RULE_INFO[f.rule]?.name || f.rule, sub: `${f.answered_wrong} wrong · ${f.answered_planned} planned`, value: f.total, text: String(f.total) }))) + '<p class="note">Flags raised in MT5 or answered by users.</p>' : '<div class="empty">No flags yet.</div>', 'wide')}</div>`;
+} catch (e) {
+  view.innerHTML = card('Admin only', `<p>${esc(e.message)}</p><p class="muted">Sign in on the admin page of the website, then open this page again.</p>`, 'narrow');
+}
+</script>
+</body>
+</html>

@@ -9,7 +9,7 @@
   var kids = function () { return [].slice.call(main.children); };
   var bare = kids().filter(function (k) { return k.tagName === 'SECTION' && !k.id && k.classList.contains('sec'); });
   var stats = bare[0], tail = kids().filter(function (k) { return k.tagName === 'SECTION' && !k.id && !k.className; }).pop();                                   // the four big numbers, and the "live right now" call to action
-  var wl = $('.wow-live', main), ORDER = [stats, 'account', 'backtest', 'transparency', 'free', 'how', 'telegram', 'myaccount', 'host', 'license', 'brokers', 'faq', 'contact'];
+  var wl = $('.wow-live', main), ORDER = [stats, 'account', 'backtest', 'transparency', 'free', 'journal', 'how', 'telegram', 'myaccount', 'host', 'license', 'brokers', 'faq', 'contact'];
   $$('hr.rule', main).forEach(function (h) { h.hidden = true; });
   if (wl) wl.style.display = 'none';                                      // its numbers are the same as the live account
   ['about', 'stream-bot'].forEach(function (id) { var el = document.getElementById(id); if (el) el.style.display = 'none'; }); if (tail) tail.style.display = 'none';

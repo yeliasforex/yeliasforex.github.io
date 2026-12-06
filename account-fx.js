@@ -17,12 +17,12 @@
     trades: 'M4 6h16M4 12h16M4 18h10',
     billing: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4',
     dl: 'M12 3v12M7 11l5 5 5-5M5 21h14', app: 'M7 2.5h10a2.5 2.5 0 012.5 2.5v14a2.5 2.5 0 01-2.5 2.5H7A2.5 2.5 0 014.5 19V5A2.5 2.5 0 017 2.5zM11 18.5h2',
-    bt: 'M3 17l5-6 4 3 8-9', plans: 'M3 6h18v12H3zM3 10h18', help: 'M21 4L3 11l5 2 2 6 3-4 5 4z', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
+    bt: 'M3 17l5-6 4 3 8-9', jr: 'M4 19V5a2 2 0 012-2h12v18H6a2 2 0 01-2-2zM8 13l3-3 2 2 3-4', plans: 'M3 6h18v12H3zM3 10h18', help: 'M21 4L3 11l5 2 2 6 3-4 5 4z', gear: 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
     bell: 'M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0', key: 'M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4', moon: 'M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z'
   };
   function ic(k) { return '<svg class="maz-i" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICON[k] || ICON.overview) + '"/></svg>'; }
   var DESC = {overview: '', results: '', trades: 'Newest first', billing: ''};
-  var SHORT = [['download.html', 'Download EA', 'dl'], ['apps.html', 'Get the app', 'app'], ['free-backtest.html', 'Free backtest', 'bt'], ['pricing.html', 'Plans', 'plans'], ['https://t.me/GoldTriEngine_Support', 'Support', 'help']];
+  var SHORT = [['download.html', 'Download EA', 'dl'], ['apps.html', 'Get the app', 'app'], ['journal/', 'Journal', 'jr'], ['free-backtest.html', 'Free backtest', 'bt'], ['pricing.html', 'Plans', 'plans'], ['https://t.me/GoldTriEngine_Support', 'Support', 'help']];
   function tabKey() { var on = $('#subnav a[data-tab].on'); return on ? on.dataset.tab : 'overview'; }
   function tabName() { var on = $('#subnav a[data-tab].on'); return on ? on.textContent.replace(/\d+$/, '').trim() : 'Overview'; }
 

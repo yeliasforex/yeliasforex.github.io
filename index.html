@@ -169,7 +169,7 @@
     <a class="brand" href="./" aria-label="GoldTriEngine home"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="#account">Live account</a><a href="#how">How it works</a><a href="#backtest">Backtest</a><a href="free-backtest.html">Free EA</a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="blog/">Blog</a><a href="faq.html">FAQ</a><a href="my-account.html">My account</a><a href="#contact">Contact</a>
+      <a href="#account">Live account</a><a href="#how">How it works</a><a href="#backtest">Backtest</a><a href="free-backtest.html">Free EA</a><a href="#journal">Free journal <span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff;vertical-align:2px">NEW</span></a><a href="pricing.html">Pricing</a><a href="guide.html">Guide</a><a href="blog/">Blog</a><a href="faq.html">FAQ</a><a href="my-account.html">My account</a><a href="#contact">Contact</a>
       <a class="pill" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener"><span class="dot"></span>Watch live</a>
     </nav>
   </div>
@@ -365,6 +365,93 @@
     </div>
   </div>
 </section>
+<!-- AUTO JOURNAL (free first year). Goes right after the #free section on the homepage. -->
+<style>
+#journal .jx{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center;padding:44px;border-radius:28px;overflow:hidden;
+  background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(124,92,245,.10) 55%,rgba(91,134,255,.06));border:1px solid rgba(124,92,245,.22)}
+#journal .jx-orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none}
+#journal .jx-orb.a{width:320px;height:320px;background:#22D3EE;left:-120px;bottom:-140px}
+#journal .jx-orb.b{width:280px;height:280px;background:#8B6CFF;right:-80px;top:-120px}
+#journal .jx-badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(34,211,238,.14);color:#0e9fb8;letter-spacing:.02em}
+#journal .jx-badge i{width:8px;height:8px;border-radius:50%;background:#22D3EE;box-shadow:0 0 0 0 rgba(34,211,238,.6);animation:jxPulse 2s infinite}
+#journal h2{margin:14px 0 12px}
+#journal .jx-left p{max-width:520px}
+#journal .jx-feats{list-style:none;padding:0;margin:20px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#journal .jx-feats li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.35;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.07)}
+#journal .jx-feats svg{flex:none;width:20px;height:20px;color:#7C5CF5}
+#journal .jx-feats b{display:block;font-size:14px}
+#journal .jx-feats small{opacity:.72}
+#journal .jx-steps{list-style:none;padding:0;margin:18px 0 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;opacity:.85}
+#journal .jx-steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:6px;font-size:12px;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff}
+#journal .jx-card{position:relative;border-radius:22px;padding:16px;background:#0d1224;color:#e7ecff;box-shadow:0 30px 70px -30px rgba(40,30,120,.55);transform:perspective(1200px) rotateY(-6deg) rotateX(3deg);transition:transform .6s}
+#journal .jx-card:hover{transform:none}
+#journal .jx-bar{display:flex;align-items:center;gap:6px;font-size:12px;opacity:.75;margin-bottom:10px}
+#journal .jx-bar i{width:9px;height:9px;border-radius:50%;background:#2b3352}
+#journal .jx-bar span{margin-left:6px}
+#journal .jx-tf{margin-left:auto;display:flex;gap:4px}
+#journal .jx-tf em{font-style:normal;font-size:11px;padding:2px 7px;border-radius:7px;background:#1b2240}
+#journal .jx-tf em.on{background:#5B86FF;color:#fff}
+#journal .jx-chart{width:100%;height:auto;display:block}
+#journal .jx-c rect{transform-box:fill-box;transform-origin:bottom;animation:jxGrow .5s both}
+#journal .jx-toast{position:absolute;left:22px;right:auto;max-width:64%;top:48px;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,92,92,.14);border:1px solid rgba(255,92,92,.45);backdrop-filter:blur(6px);font-size:13px;animation:jxToast 7s 1.6s infinite both}
+#journal .jx-toast b{color:#ff8a8a}
+#journal .jx-toast svg{flex:none;width:20px;height:20px;color:#ff8a8a}
+#journal .jx-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+#journal .jx-stats div{padding:10px;border-radius:12px;background:#151b33}
+#journal .jx-stats b{display:block;font-size:18px}
+#journal .jx-stats span{font-size:11px;opacity:.7}
+#journal .jx-note{font-size:11px;opacity:.55;margin-top:10px;text-align:right}
+#journal .jx-mark{animation:jxBlink 2.4s infinite}
+@keyframes jxPulse{70%{box-shadow:0 0 0 10px rgba(34,211,238,0)}100%{box-shadow:0 0 0 0 rgba(34,211,238,0)}}
+@keyframes jxGrow{from{transform:scaleY(0);opacity:0}}
+@keyframes jxToast{0%,4%{opacity:0;transform:translateY(-10px)}10%,70%{opacity:1;transform:none}78%,100%{opacity:0;transform:translateY(-10px)}}
+@keyframes jxBlink{50%{opacity:.35}}
+@media (max-width:900px){#journal .jx{grid-template-columns:1fr;padding:26px 20px;gap:28px}#journal .jx-card{transform:none}}
+@media (max-width:480px){#journal .jx-feats small{display:none}#journal .jx-feats li{font-size:13px;padding:9px 10px}#journal .jx-toast{max-width:none;right:22px;font-size:12px}#journal .jx-stats b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){#journal *{animation:none!important;transition:none!important}#journal .jx-toast{opacity:1}}
+</style>
+<section class="sec" id="journal" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="jx">
+      <span class="jx-orb a"></span><span class="jx-orb b"></span>
+      <div class="jx-left">
+        <span class="jx-badge"><i></i>New &middot; free for your first year</span>
+        <h2>Your trades, <em class="s">journaled for you.</em></h2>
+        <p>Attach one small program to MetaTrader 5 and every trade is recorded, graded and explained automatically, even the ones you take on your phone. Nothing to type.</p>
+        <ul class="jx-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>Catches revenge trades</b><small>Alerts you inside MT5, as it happens</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M21 12h-3"/></svg><span><b>Names your strategy</b><small>From the chart and higher timeframes</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span><b>Replays every trade</b><small>With the key levels marked</small></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 21h6"/></svg><span><b>Tells you why</b><small>Why each trade won or lost</small></span></li>
+        </ul>
+        <div class="btns"><a class="btn mint" href="journal/start.html">Start my free journal <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn" href="journal/">Try it with sample data</a></div>
+        <ol class="jx-steps"><li><b>1</b>Free account</li><li><b>2</b>Attach the Journal EA</li><li><b>3</b>Trade as usual</li></ol>
+      </div>
+      <div class="jx-card" aria-label="Illustration of the Auto Journal with sample data">
+        <div class="jx-bar"><i></i><i></i><i></i><span>Auto Journal &middot; XAUUSD</span><div class="jx-tf"><em>M1</em><em class="on">M5</em><em>M15</em><em>H1</em></div></div>
+        <svg class="jx-chart" viewBox="0 0 400 190" role="img" aria-label="Trade replay with entry, level and target marked">
+          <g stroke="#ffffff" opacity=".06"><path d="M0 40H400M0 90H400M0 140H400"/></g>
+          <path d="M0 118H400" stroke="#5B86FF" stroke-dasharray="4 5" opacity=".7"/><text x="396" y="113" fill="#8fa8ff" font-size="10" text-anchor="end">Level from H1</text>
+          <path d="M0 38H400" stroke="#2fd39a" stroke-dasharray="4 5" opacity=".6"/><text x="396" y="33" fill="#2fd39a" font-size="10" text-anchor="end">Target</text>
+          <g class="jx-c" id="jxc"></g>
+          <circle class="jx-mark" cx="188" cy="118" r="9" fill="none" stroke="#FFC857" stroke-width="2"/><text x="188" y="122" fill="#FFC857" font-size="10" font-weight="700" text-anchor="middle">1</text>
+          <path d="M188 118H400" stroke="#FFC857" opacity=".55"/><text x="200" y="136" fill="#FFC857" font-size="10">Entry</text>
+        </svg>
+        <div class="jx-toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span><b>Revenge trade?</b> Opened 3 min after a loss, at double the size.</span></div>
+        <div class="jx-stats"><div><b>B</b><span>Trade grade</span></div><div><b>85<small style="font-size:11px;opacity:.6">/100</small></b><span>Habit score</span></div><div><b style="font-size:14px;line-height:1.6">Level retest</b><span>Detected strategy</span></div></div>
+        <div class="jx-note">Sample data &middot; illustration</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function(){var g=document.getElementById('jxc');if(!g)return;var seed=7,r=function(){seed=(seed*9301+49297)%233280;return seed/233280},h='',o=70;
+var path=[70,78,74,86,92,88,98,104,100,110,114,112,118,108,100,94,86,80,72,66,58,54,48,44,42,40];
+for(var i=0;i<path.length;i++){var c=path[i]+(r()-.5)*4,hi=Math.min(o,c)-2-r()*6,lo=Math.max(o,c)+2+r()*6,x=8+i*15,up=c<o,col=up?'#2fd39a':'#ff6b7a';
+h+='<g><path d="M'+(x+4)+' '+hi.toFixed(1)+'V'+lo.toFixed(1)+'" stroke="'+col+'" opacity=".8"/><rect style="animation-delay:'+(i*45)+'ms" x="'+x+'" y="'+Math.min(o,c).toFixed(1)+'" width="8" height="'+Math.max(2,Math.abs(c-o)).toFixed(1)+'" rx="1.5" fill="'+col+'"/></g>';o=c}
+g.innerHTML=h})();
+</script>
+
 <script src="fz.js?v=20261021app5" defer></script>
 
 <!-- TRANSPARENCY -->
@@ -807,7 +894,7 @@
 <script src="account.js" defer></script>
 <script src="wow.js?v=20261130ln" defer></script>
 <script src="chat.js?v=20261130ln" defer></script><script src="proofwall.js?v=20261030pw11" defer></script>
-<script src="partner-track.js?v=20261102p1" defer></script><script src="pub-wow.js?v=10" defer></script><script src="pub-info.js?v=4" defer></script><script src="pub-story.js?v=9" defer></script><script src="results.js?v=20261102s1" defer></script><script src="trade-sheet.js?v=32" defer></script><script src="pub-dash.js?v=15" defer></script><script src="chart-tip.js?v=9" defer></script><script src="pub-fx.js?v=16" defer></script><script src="pub-ds.js?v=9" defer></script>
+<script src="partner-track.js?v=20261102p1" defer></script><script src="pub-wow.js?v=10" defer></script><script src="pub-info.js?v=4" defer></script><script src="pub-story.js?v=9" defer></script><script src="results.js?v=20261102s1" defer></script><script src="trade-sheet.js?v=32" defer></script><script src="pub-dash.js?v=15" defer></script><script src="chart-tip.js?v=9" defer></script><script src="pub-fx.js?v=17" defer></script><script src="pub-ds.js?v=9" defer></script>
 <script src="pub-candle.js?v=6" defer></script>
 <script src="pub-social.js?v=2" defer></script></body>
 </html>
