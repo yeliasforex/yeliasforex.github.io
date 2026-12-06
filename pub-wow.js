@@ -33,7 +33,7 @@
   addEventListener('resize', function () { place(active); });
   var here = location.pathname.split('/').pop() || 'index.html';
   function linkFor(id) {
-    var map = {account: '#account', how: '#how', backtest: '#backtest', free: 'free-backtest.html', license: 'pricing.html', faq: 'faq.html', contact: '#contact', transparency: '#backtest', telegram: '#how', myaccount: 'my-account.html', host: '#how', brokers: 'pricing.html'};
+    var map = {account: '#account', how: '#how', backtest: '#backtest', free: 'free-backtest.html', license: 'pricing.html', faq: 'faq.html', contact: '#contact', transparency: '#backtest', telegram: '#how', myaccount: 'my-account.html', host: '#how', brokers: 'pricing.html', journal: '#journal'};
     var h = map[id]; if (id === 'faq') return $('.wow-dd > button', nav) || $('a[href="faq.html"]', nav); return h ? $('a[href="' + h + '"]:not([data-dup])', nav) : null;
   }
   if (here !== 'index.html' && here !== '') { var ml = $('a[href="' + here + '"]', nav); setActive(ml && ml.closest('.wow-dd') ? $('.wow-dd > button', nav) : ml || (/^blog/.test(location.pathname.replace(/^\//, '')) ? $('.wow-dd > button', nav) : null)); }
@@ -53,9 +53,10 @@
   /* ---- menu graphics: every item has an icon and a one-line hint that pops up on hover, and a press sends out a ripple and sparks ---- */
   var IC = {
     activity: '<path d="M3 12h4l3-8 4 16 3-8h4"/>', flow: '<path d="M5 5h5v5H5zM14 14h5v5h-5zM10 7.5h2.5a2 2 0 0 1 2 2V14"/>', chart: '<path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/>', down: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14"/>',
-    tag: '<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.2"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', mail: '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>'
+    tag: '<path d="M3 12l9-9h8v8l-9 9z"/><circle cx="16" cy="8" r="1.2"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2zM8 7h6"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>', mail: '<path d="M3 6h18v12H3zM3 7l9 6 9-6"/>',
+    journal: '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M10 8h6M10 12h6M10 16h3"/>'
   };
-  var HINT = {'#account': ['activity', 'Real numbers from MetaTrader'], '#how': ['flow', 'From a trade to an explanation'], '#backtest': ['chart', 'Tested trade by trade'], 'free-backtest.html': ['down', 'Run the real EA yourself'], 'pricing.html': ['tag', 'Plans and what they cover'], 'my-account.html': ['user', 'Your dashboard'], '#contact': ['mail', 'Chat or open a ticket'], 'contact.html': ['mail', 'Chat or open a ticket']};
+  var HINT = {'#account': ['activity', 'Real numbers from MetaTrader'], '#how': ['flow', 'From a trade to an explanation'], '#backtest': ['chart', 'Tested trade by trade'], 'free-backtest.html': ['down', 'Run the real EA yourself'], 'pricing.html': ['tag', 'Plans and what they cover'], 'my-account.html': ['user', 'Your dashboard'], '#contact': ['mail', 'Chat or open a ticket'], 'contact.html': ['mail', 'Chat or open a ticket'], '#journal': ['journal', 'Your trades, journaled for you']};
   function dress(el, ic, hint) {
     if (!el || $('.nav-ic', el) || !ic) return; var ico = document.createElement('i'); ico.className = 'nav-ic'; ico.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[ic] + '</svg>'; el.insertBefore(ico, el.firstChild);
     var tip = document.createElement('span'); tip.className = 'nav-tip'; tip.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[ic] + '</svg>' + hint; el.appendChild(tip);

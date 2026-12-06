@@ -226,6 +226,11 @@ body.wow-kopen{overflow:hidden}
 .nav-tip:before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;margin-left:-4.5px;background:inherit;border-left:1px solid var(--glass-bd);border-top:1px solid var(--glass-bd);transform:rotate(45deg)}
 .nav a:hover .nav-tip,.nav .wow-dd>button:hover .nav-tip,.nav a:focus-visible .nav-tip{opacity:1;transform:translate(-50%,0) scale(1)}
 .wow-dd:hover .nav-tip{opacity:0}
+/* hints for the items inside the Learn menu pop out to the LEFT of the menu, so they never cover the next item */
+.wow-dd-m .nav-tip{left:auto;right:calc(100% + 16px);top:50%;transform-origin:right center;transform:translate(10px,-50%) scale(.85)}
+.wow-dd-m a:hover .nav-tip,.wow-dd-m a:focus-visible .nav-tip{opacity:1;transform:translate(0,-50%) scale(1)}
+.wow-dd-m .nav-tip:before{left:auto;right:-5px;top:50%;margin:-4.5px 0 0;transform:rotate(135deg)}
+.nav .wow-dd:hover>button .nav-tip,.nav .wow-dd:focus-within>button .nav-tip{opacity:0!important}                 /* the menu items already read clearly: the pop-up hint covered the next item */
 .nav .pill{transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .3s}.nav .pill:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 18px 36px -12px color-mix(in srgb,var(--mint) 90%,transparent)}
 .nav .pill:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:prmShine 5s ease-in-out infinite}
 .wow-ind{overflow:hidden}

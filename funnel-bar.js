@@ -5,7 +5,7 @@
      or for 3 days after the reader closed it. Links are tagged so Admin > Visitors shows what each placement brings. */
 (function () {
   var path = location.pathname;
-  if (/\/(admin|signin|my-account|pricing|download|support|partner|p\/|unsubscribe|oauth|404|status|changelog|refund|privacy|terms|risk|contact|apps|free-backtest)/.test(path)) return;
+  if (/\/(admin|signin|my-account|pricing|download|support|partner|p\/|unsubscribe|oauth|404|status|changelog|refund|privacy|terms|risk|contact|apps|free-backtest|journal)/.test(path)) return;
   try { if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) return; } catch (e) {}
   try {
     if (Date.now() - (+localStorage.getItem('gte_fbx') || 0) < 3 * 864e5) return;
@@ -17,7 +17,8 @@
   function ev(n, d) { try { if (window.gteEvent) gteEvent(n, d); } catch (e) {} }
   /* what to say depends on what they are reading */
   var M;
-  if (/outlook|recap|gold-on-|forecast|gold-price|how-much-does-gold/.test(slug)) M = { t: 'Curious how an EA trades days like this?', s: 'Watch GoldTriEngine trade gold live, every entry and exit explained.', a: ['Watch it live', LIVE, 'live'], b: ['Free backtest', '/free-backtest.html', 'backtest'], pill: 'Watch it trade live' };
+  if (/journal|revenge|losing-trades|habit-score|expectancy|win-rate|psychology|loss-aversion|how-to-recover/.test(slug)) M = { t: 'Let your trades journal themselves.', s: 'The free GTE Auto Journal records every MT5 trade, flags revenge trades and shows why each one won or lost.', a: ['Start my free journal', '/journal/start.html', 'journal'], b: ['Try it with sample data', '/journal/', 'journal_demo'], pill: 'Free trading journal' };
+  else if (/outlook|recap|gold-on-|forecast|gold-price|how-much-does-gold/.test(slug)) M = { t: 'Curious how an EA trades days like this?', s: 'Watch GoldTriEngine trade gold live, every entry and exit explained.', a: ['Watch it live', LIVE, 'live'], b: ['Free backtest', '/free-backtest.html', 'backtest'], pill: 'Watch it trade live' };
   else if (/martingale|safe|risk|scam|legit|review|best-gold|choose|check/.test(slug)) M = { t: 'Check it before you trust it.', s: 'Run the free backtest EA on your own MT5, then watch the live trades. No key needed.', a: ['Free backtest', '/free-backtest.html', 'backtest'], b: ['See plans', '/pricing.html', 'plans'], pill: 'Test it free first' };
   else if (/backtest|expectancy|overfit|drawdown|position|leverage|margin|psychology|risk-reward|expert-advisor|what-is/.test(slug)) M = { t: 'Want to test this on real gold data?', s: 'The free backtest EA runs in your own MT5 Strategy Tester. No key, no card.', a: ['Free backtest', '/free-backtest.html', 'backtest'], b: ['Watch it live', LIVE, 'live'], pill: 'Free backtest EA' };
   else M = { t: 'See it before you pay.', s: 'Test the EA free on your own PC, or watch it trade gold live.', a: ['Free backtest', '/free-backtest.html', 'backtest'], b: ['Watch it live', LIVE, 'live'], pill: 'See it before you pay' };

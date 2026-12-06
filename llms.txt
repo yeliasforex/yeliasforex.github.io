@@ -17,6 +17,8 @@ Key facts:
 - Risk notice: trading involves substantial risk of loss. Backtests are simulations and past results do not guarantee future results. Nothing published by GoldTriEngine is financial advice or a trade signal.
 
 ## Main pages
+- [GTE Auto Journal app](https://goldtriengine.com/journal/): sign in to the journal web app, or try it with sample data
+- [Free MT5 trading journal](https://goldtriengine.com/free-mt5-trading-journal.html): the GTE Auto Journal: automatic journal for MetaTrader 5, habit grades, revenge-trade alerts, replays; free first year, Basic free forever
 - [Gold EA: VPS or PC](https://goldtriengine.com/gold-ea-vps-or-pc.html): what an MT5 EA needs to run, PC versus VPS, setup checklist
 - [Martingale vs stop loss](https://goldtriengine.com/martingale-vs-stop-loss-gold-ea.html): how martingale and grid EAs fail and why a stop loss on every trade is safer
 - [Is a gold EA safe?](https://goldtriengine.com/is-a-gold-ea-safe.html): what can go wrong with a gold EA, seven red flags, and a checklist
