@@ -529,8 +529,16 @@ async function readFile(file) {
 const API_HOST = 'https://ekljeyquxvlfbeadgszx.supabase.co';
 let watch = null;
 function connectCard() {
+  const fresh = S.newToken && S.accounts.find(a => a.id === S.newToken.id);
+  const top = fresh ? card(`New connection: ${esc(fresh.name)}`, `<p class="lead">Paste this code into the GTE_Journal program of <b>this MT5 account only</b>. Every MT5 account needs its own code.</p>
+    <div class="cx-code"><code>${esc(S.newToken.token)}</code><button class="btn small" data-act="copy" data-key="${esc(S.newToken.token)}">Copy code</button></div>
+    <p class="note">Copy it now: for your safety it is shown only once. If you lose it, create a new connection.</p>
+    <ol class="cx-mini"><li>Install the program in that MT5 (the same file for every account) and restart MT5: <a href="download/GTE_Journal.ex5" download>download</a>.</li><li>In that MT5 open <b>Tools &gt; Options &gt; Expert Advisors</b>, tick <b>Allow WebRequest for listed URL</b> and add <code>${API_HOST}</code>.</li><li>Drag <b>GTE_Journal</b> onto any chart, open <b>Inputs</b> and paste the code into <b>Token</b>. A <b>Connected</b> pop-up appears in MT5.</li></ol>`, { cls: 'wide cx-new' }) : '';
+  return top + connectBase(!!fresh);
+}
+function connectBase(hideCode) {
   const acc = S.accounts[0], has = !!acc, live = S.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5);
-  const code = S.newToken && acc && S.newToken.id === acc.id ? S.newToken.token : null;
+  const code = !hideCode && S.newToken && acc && S.newToken.id === acc.id ? S.newToken.token : null;
   if (live) {
     return card('MetaTrader 5 is connected', `<div class="cx-done"><span class="cx-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><p class="lead">Your trades are being recorded automatically.</p>
       <div class="list">${S.accounts.map(a => `<div class="account"><div><b>${esc(a.name)}</b><small class="muted">${a.login ? `${esc(a.broker || '')} · ${a.demo ? 'demo' : 'real'} · ${plural(a.trades, 'trade')}` : 'Waiting for the first trade'}</small></div>${a.ea_licensed ? '<i class="chip" title="This is the MT5 account your GoldTriEngine EA licence is bound to">EA licence account</i>' : ''}<i class="chip ${a.last_seen && Date.now() - new Date(a.last_seen) < 12e5 ? 'ok' : ''}">${a.last_seen && Date.now() - new Date(a.last_seen) < 12e5 ? 'connected' : 'offline'}</i><div class="row"><button class="link" data-act="rotate" data-key="${esc(a.id)}">New code</button><button class="link danger" data-act="del-account" data-key="${esc(a.id)}">Delete</button></div></div>`).join('')}</div>
@@ -711,7 +719,7 @@ const ACT = {
   'strat-yes': k => guard(() => answerStrategy(k, S.reads.get(+k).setup.setup)), 'strat-change': k => strategySheet(k), 'strat-clear': k => guard(() => answerStrategy(k, null)),
   'strat-pick': k => guard(() => { const [id, ...name] = k.split('|'); return answerStrategy(id, name.join('|')); }),
   'strat-own': k => guard(() => { const name = $('#own-name').value.replace(/[|<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (!name) return toast('Type a name first.'); return answerStrategy(k, name); }),
-  'add-account': () => guard(async () => { const r = await S.api.rpc('journal_account_create', { p_name: ($('#acc-name').value || 'My MT5').trim() || 'My MT5' }); S.newToken = { id: r.id, token: r.token }; await refreshAccounts(r.id); render(); }),
+  'add-account': () => guard(async () => { const r = await S.api.rpc('journal_account_create', { p_name: ($('#acc-name').value || 'My MT5').trim() || 'My MT5' }); S.newToken = { id: r.id, token: r.token }; await refreshAccounts(r.id); render(); setTimeout(() => $('.cx-new')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60); }),
   rotate: k => confirmSheet('Create a new token?', 'The old token stops working at once. Paste the new one into MT5.', async () => { const r = await S.api.rpc('journal_token_rotate', { p_acc: k }); closeSheet(); showToken($('#token-out'), r.token); }),
   unbind: k => confirmSheet('Move to another MT5 account?', 'All trades stored for this journal account are deleted, then the next MT5 account that uses the token is linked.', async () => { await S.api.rpc('journal_account_unbind', { p_acc: k }); await refreshAccounts(k); closeSheet(); render(); }),
   'del-account': k => confirmSheet('Delete this account?', 'Its trades, flags, charts and share links are deleted for good.', async () => { await S.api.rpc('journal_account_delete', { p_acc: k }); await refreshAccounts(); closeSheet(); render(); toast('Account deleted.'); }),
