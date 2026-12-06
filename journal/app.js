@@ -91,7 +91,7 @@ async function refreshAccounts(pick) {
 
 function banner() {
   const b = $('#banner'); let h = '';
-  if (S.mode === 'demo') h = `<b>Sample data.</b> These trades are made up to show how the journal works. <a href="#checkup">Check your own report</a> or <a href="#setup">connect MT5</a>.`;
+  if (S.mode === 'demo') h = S.api?.signedIn ? `<b>Sample data.</b> These trades are made up. <a href="#setup"><b>Connect your MetaTrader 5</b></a> to see your own, in about two minutes.` : `<b>Sample data.</b> These trades are made up to show how the journal works. <a href="#setup"><b>Connect MetaTrader 5</b></a> or <a href="#checkup">check a report you already have</a>.`;
   else if (S.mode === 'upload') h = `<b>Your uploaded report.</b> It stays in this browser unless you save it. Stop moves are unknown in a report, so some checks are limited.`;
   else if (S.mode === 'share') h = `<b>Shared journal, view only.</b> ${S.data.show_money ? '' : 'Money amounts are hidden by its owner.'} ${S.data.account.demo ? 'This is a demo account.' : ''}`;
   else if (S.data.account.demo) h = '<b>Demo account.</b> Results are not from real money.';
@@ -519,24 +519,53 @@ async function readFile(file) {
 }
 
 // ---------- setup ----------
+// ---------- connect MetaTrader 5: one guided path, nothing else competes with it ----------
+const API_HOST = 'https://api.goldtriengine.com';
+let watch = null;
+function connectCard() {
+  const acc = S.accounts[0], has = !!acc, live = S.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5);
+  const code = S.newToken && acc && S.newToken.id === acc.id ? S.newToken.token : null;
+  if (live) {
+    return card('MetaTrader 5 is connected', `<div class="cx-done"><span class="cx-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><p class="lead">Your trades are being recorded automatically.</p>
+      <div class="list">${S.accounts.map(a => `<div class="account"><div><b>${esc(a.name)}</b><small class="muted">${a.login ? `${esc(a.broker || '')} · ${a.demo ? 'demo' : 'real'} · ${plural(a.trades, 'trade')}` : 'Waiting for the first trade'}</small></div>${a.ea_licensed ? '<i class="chip" title="This is the MT5 account your GoldTriEngine EA licence is bound to">EA licence account</i>' : ''}<i class="chip ${a.last_seen && Date.now() - new Date(a.last_seen) < 12e5 ? 'ok' : ''}">${a.last_seen && Date.now() - new Date(a.last_seen) < 12e5 ? 'connected' : 'offline'}</i><div class="row"><button class="link" data-act="rotate" data-key="${esc(a.id)}">New code</button><button class="link danger" data-act="del-account" data-key="${esc(a.id)}">Delete</button></div></div>`).join('')}</div>
+      <details class="cx-add"><summary>Connect another MT5 account</summary><div class="row"><input id="acc-name" maxlength="60" placeholder="Name, for example Prop account"><button class="btn small" data-act="add-account">Create connection</button></div><div id="token-out"></div></details></div></div>`, { cls: 'wide cx-ok' });
+  }
+  const step = (n, state, title, body) => `<li class="cx-step ${state}"><b class="cx-n">${n}</b><div><h3>${title}</h3>${body}</div></li>`;
+  const s1 = has ? step(1, 'done', 'Your connection is ready', `<p class="muted">Name: <b>${esc(acc.name)}</b></p>`)
+    : step(1, 'on', 'Create your connection', `<div class="row"><input id="acc-name" maxlength="60" value="My MT5" aria-label="A name for you, for example My MT5"><button class="btn" data-act="add-account">Create connection</button></div><p class="muted">It gives you a private code that links MetaTrader 5 to your journal. The name is only for you.</p>`);
+  const s2 = step(2, has ? 'on' : '', 'Get the program', `<p><a class="btn ${has ? '' : 'ghost'}" href="download/GTE_Journal.ex5" download>Download GTE_Journal</a></p><p class="muted">In MetaTrader 5 choose <b>File &gt; Open Data Folder</b>, open <b>MQL5</b> then <b>Experts</b>, and put the file there. Then restart MetaTrader 5. The program only reads your trades; it cannot place or change any.</p>`);
+  const s3 = step(3, has ? 'on' : '', 'Allow it to connect', `<p>In MetaTrader 5 choose <b>Tools &gt; Options &gt; Expert Advisors</b>, tick <b>Allow WebRequest for listed URL</b> and add this address:</p><p class="cx-copy"><code>${API_HOST}</code><button class="btn ghost small" data-act="copy" data-key="${API_HOST}">Copy</button></p>`);
+  const s4 = step(4, has ? 'on' : '', 'Start it and paste your code', `<p>Drag <b>GTE_Journal</b> from the Navigator list onto any chart. In the window that opens, open <b>Inputs</b> and paste your connection code into <b>Token</b>.</p>${code ? `<div class="cx-code"><code>${esc(code)}</code><button class="btn small" data-act="copy" data-key="${esc(code)}">Copy code</button></div><p class="note">Copy it now: for your safety it is shown only once. Lost it later? Press New code.</p>` : has ? `<p class="muted">Your code was shown when you created the connection. Lost it? <button class="link" data-act="rotate" data-key="${esc(acc.id)}">Get a new code</button></p>` : '<p class="muted">Your code appears here after step 1.</p>'}<div id="token-out"></div>`);
+  const wait = has ? `<div class="cx-wait" role="status"><span class="cx-pulse" aria-hidden="true"></span><span><b>Waiting for MetaTrader 5.</b> When the panel on your chart says Synced, this page turns green by itself.</span></div>` : '';
+  setTimeout(startWatch, 0);
+  return card('Connect MetaTrader 5', `<p class="lead">Four short steps, about two minutes. Your trades then record themselves.</p><ol class="cx">${s1}${s2}${s3}${s4}</ol>${wait}`, { cls: 'wide cx-card' });
+}
+function startWatch() {
+  clearInterval(watch); watch = null;
+  if (S.route !== 'setup' || S.mode === 'share' || !S.api?.signedIn || !S.accounts.length) return;
+  if (S.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5)) return;
+  watch = setInterval(async () => {
+    if (S.route !== 'setup') { clearInterval(watch); return; }
+    try { const r = await S.api.rpc('journal_accounts_list'); if (r.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5)) { clearInterval(watch); await refreshAccounts(S.accountId); toast('MetaTrader 5 is connected.'); render(); } } catch (e) { /* try again next time */ }
+  }, 5000);
+}
 function setup() {
-  if (!S.api.signedIn) return card('Connect MT5', `<p class="lead">Sign in to connect your account. The journal is free for your first year.</p><ol class="steps"><li>Sign in and add an account to get your sync token.</li><li>Install the Journal EA in MT5. It reads trades and never places them.</li><li>Allow the journal address in MT5 and paste the token.</li></ol>${S.api.signIn ? '<button class="btn" data-act="signin">Sign in</button>' : '<p class="muted">Sign-in works on the website. Here you can explore with sample data or your report.</p>'}`, { cls: 'narrow' });
+  if (!S.api.signedIn) return card('Connect MetaTrader 5', `<p class="lead">Sign in with your GoldTriEngine account, then connect MetaTrader 5 in four short steps. The journal is free for your first year.</p>${S.api.signIn ? '<button class="btn" data-act="signin">Sign in</button>' : '<p class="muted">Sign-in works on the website. Here you can explore with sample data or your report.</p>'}`, { cls: 'narrow' });
   setTimeout(loadSetup, 0);
   const R = S.mode === 'live' ? S.data.rules : null;
-  const accounts = card('Accounts', `<div class="list">${S.accounts.map(a => `<div class="account"><div><b>${esc(a.name)}</b><small class="muted">${a.login ? `${esc(a.broker)} · ${a.demo ? 'demo' : 'real'} · ${plural(a.trades, 'trade')} · EA ${esc(a.ea_version || '')}` : 'Waiting for the first sync'}</small></div>
-    ${a.ea_licensed ? '<i class="chip" title="This is the MT5 account your GoldTriEngine EA licence is bound to">EA licence account</i>' : ''}<i class="chip ${a.last_seen && Date.now() - new Date(a.last_seen) < 12e5 ? 'ok' : ''}">${a.last_seen ? (Date.now() - new Date(a.last_seen) < 12e5 ? 'connected' : 'offline') : 'not connected'}</i><div class="row"><button class="link" data-act="rotate" data-key="${esc(a.id)}">New token</button><button class="link" data-act="unbind" data-key="${esc(a.id)}">Move to another MT5 account</button><button class="link danger" data-act="del-account" data-key="${esc(a.id)}">Delete</button></div></div>`).join('') || '<div class="empty">No account yet.</div>'}</div>
-    <div class="row"><input id="acc-name" maxlength="60" placeholder="Account name"><button class="btn small" data-act="add-account">Add account</button></div><div id="token-out"></div>`, { cls: 'wide' });
-  const steps = card('Install in MT5', `<ol class="steps"><li>Download <a href="download/GTE_Journal.ex5" download><b>GTE_Journal.ex5</b></a> and put it in MQL5 &gt; Experts. For a small score on other charts, also put <a href="download/GTE_Journal_Mini.ex5" download>GTE_Journal_Mini.ex5</a> in MQL5 &gt; Indicators.</li><li>Tools &gt; Options &gt; Expert Advisors: tick <b>Allow WebRequest</b> and add<br><code>https://ekljeyquxvlfbeadgszx.supabase.co</code></li><li>Open a spare chart (one chart holds one EA) and attach it.</li><li>Paste your token. The panel shows <b>Synced</b>.</li><li>Optional: add your MetaQuotes ID in Options &gt; Notifications for phone push.</li><li>Chart pictures of each trade are saved on your computer; add them on a trade's page.</li></ol><p class="note">Closing MT5 pauses live protection. Missed trades are added when it opens again.</p>`);
-  if (!R) return `<div class="grid">${accounts}${steps}</div>`;
+  const hero = connectCard();
+  if (!R) return `<div class="grid">${hero}</div>`;
   const num = (k, l, step = 1, ph = 'no limit') => `<label>${l}<input type="number" step="${step}" min="0" id="r-${k}" value="${R[k] ?? ''}" placeholder="${ph}"></label>`;
   const hint = suggestLimits();
   const rules = card('Your limits', `<div class="form">${num('maxTrades', 'Trades per day')}${num('maxDailyLossPct', 'Daily loss %', 0.1)}${num('maxDrawdownPct', 'Total drawdown %', 0.1)}${num('maxLot', 'Largest lot', 0.01)}${num('maxRiskPct', 'Risk per trade %', 0.1)}</div>${hint ? `<p class="muted">From your history: about ${hint.trades} trades a day is your usual. <button class="link" data-act="use-hint" data-key="${hint.trades}">Use ${hint.trades + 2} as the limit</button></p>` : ''}
     <details><summary>Detection settings</summary><div class="form">${num('revengeMin', 'Revenge window, minutes', 1, '')}${num('revengeLot', 'Revenge lot multiple', 0.1, '')}${num('tiltLosses', 'Losses that start tilt', 1, '')}${num('noStopSec', 'Seconds allowed without a stop', 10, '')}</div></details>
     <label class="check"><input type="checkbox" id="r-lock" ${R.lock ? 'checked' : ''}> Self-contract: loosening a limit takes effect after 24 hours</label>
     ${S.data.pending_from ? `<p class="muted">A looser limit takes effect ${new Date(S.data.pending_from).toLocaleString('en-GB')}.</p>` : ''}<button class="btn small" data-act="save-rules">Save limits</button><p class="note">MT5 receives them at its next sync.</p>`);
-  return `<div class="grid">${accounts}${steps}${rules}${card('Alerts to your phone', '<div id="prefs"><div class="loading"><span></span><span></span><span></span></div></div>')}${card('Share or mentor link', '<div id="shares"><div class="loading"><span></span><span></span><span></span></div></div>')}
+  const more = `${rules}${card('Alerts to your phone', '<div id="prefs"><div class="loading"><span></span><span></span><span></span></div></div>')}${card('Share or mentor link', '<div id="shares"><div class="loading"><span></span><span></span><span></span></div></div>')}
     ${card('Save an uploaded report', '<p>Add trades from an MT5 report to this account. Synced trades are never overwritten.</p><label class="btn ghost small">Choose report<input type="file" hidden accept=".html,.htm,.csv,.txt,.tsv" data-change="import"></label>')}
     ${card('Your data', `<div class="row"><button class="btn ghost small" data-act="export" data-key="csv">Export CSV</button><button class="btn ghost small" data-act="export" data-key="json">Export JSON</button></div><div class="row"><label>Delete trades before <input type="date" id="del-before"></label><button class="btn ghost small" data-act="del-range">Delete them</button></div><button class="btn danger small" data-act="del-all">Delete my whole journal</button>`)}</div>`;
+  const connected = S.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5);
+  return `<div class="grid">${hero}${S.accounts.length ? `<details class="more wide" ${connected ? '' : ''}><summary>Limits, phone alerts, sharing and your data</summary><div class="grid">${more}</div></details>` : ''}</div>`;
 }
 // an idea chosen on another screen is filled in, never saved without the trader pressing Save
 function applyPrefill() {
@@ -558,7 +587,7 @@ async function loadSetup() {
       <div class="list">${s.map(x => { const live = !x.revoked && new Date(x.expires) > Date.now(); return `<div class="health"><span>${x.show_money ? 'With money' : 'R and grades only'}</span><span class="muted">${x.revoked ? 'closed' : 'until ' + new Date(x.expires).toLocaleDateString('en-GB')}</span>${live ? `<button class="link danger" data-act="revoke" data-key="${x.id}">Close</button>` : '<span></span>'}</div>`; }).join('')}</div><p class="note">View only. Anyone with the link can open it until you close it.</p>`;
   });
 }
-const showToken = (el, token) => { el.innerHTML = `<div class="token"><p><b>Copy this token now.</b> It is shown only once.</p><code>${esc(token)}</code><button class="btn small" data-act="copy" data-key="${esc(token)}">Copy</button></div>`; };
+const showToken = (el, token) => { el.innerHTML = `<div class="token"><p><b>Copy your connection code now.</b> It is shown only once.</p><code>${esc(token)}</code><button class="btn small" data-act="copy" data-key="${esc(token)}">Copy</button></div>`; };
 
 // ---------- what a figure opens ----------
 const todays = () => S.a.trades.filter(t => E.dayKey(t.open_time, tz()) === E.dayKey(S.a.now, tz()) && t.source !== 'ea');
@@ -600,6 +629,7 @@ const PRO_LOCK = { playbook: 'Strategy reading', lab: 'The coach and lab', chall
 const ROUTES = { plan: ['Plan', () => PL.page()], home: ['Home', home], trades: ['Trades', trades], calendar: ['Calendar', calendarPage], behaviour: ['Behaviour', behaviour], playbook: ['Strategies', playbook], insights: ['Patterns', insights], challenge: ['Challenge', () => X.challengePage()], guide: [null, () => TIPS.guide(card)], day: [null, () => X.dayPage()], report: [null, () => X.reportPage()], reports: ['Reports', reports], lab: ['Lab', lab], checkup: ['Check-up', checkup], setup: ['Setup', setup], trade: [null, tradePage] };
 const showTab = () => $$('.tab-panel').forEach(p => { p.hidden = p.dataset.tab !== S.tab; p.querySelectorAll('.card.below').forEach(c => c.classList.remove('below')); });
 function render() {
+  clearInterval(watch); watch = null;
   const nav = UI.navigation(S.route, readOnly() ? ['setup', 'plan', 'checkup'] : []), sub = $('#subnav');
   $('.nav').innerHTML = nav.main; sub.innerHTML = nav.sub; sub.hidden = !nav.sub;
   banner(); S.replay = null;
@@ -675,7 +705,7 @@ const ACT = {
   'strat-yes': k => guard(() => answerStrategy(k, S.reads.get(+k).setup.setup)), 'strat-change': k => strategySheet(k), 'strat-clear': k => guard(() => answerStrategy(k, null)),
   'strat-pick': k => guard(() => { const [id, ...name] = k.split('|'); return answerStrategy(id, name.join('|')); }),
   'strat-own': k => guard(() => { const name = $('#own-name').value.replace(/[|<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 40); if (!name) return toast('Type a name first.'); return answerStrategy(k, name); }),
-  'add-account': () => guard(async () => { const r = await S.api.rpc('journal_account_create', { p_name: $('#acc-name').value }); await refreshAccounts(r.id); render(); showToken($('#token-out'), r.token); }),
+  'add-account': () => guard(async () => { const r = await S.api.rpc('journal_account_create', { p_name: ($('#acc-name').value || 'My MT5').trim() || 'My MT5' }); S.newToken = { id: r.id, token: r.token }; await refreshAccounts(r.id); render(); }),
   rotate: k => confirmSheet('Create a new token?', 'The old token stops working at once. Paste the new one into MT5.', async () => { const r = await S.api.rpc('journal_token_rotate', { p_acc: k }); closeSheet(); showToken($('#token-out'), r.token); }),
   unbind: k => confirmSheet('Move to another MT5 account?', 'All trades stored for this journal account are deleted, then the next MT5 account that uses the token is linked.', async () => { await S.api.rpc('journal_account_unbind', { p_acc: k }); await refreshAccounts(k); closeSheet(); render(); }),
   'del-account': k => confirmSheet('Delete this account?', 'Its trades, flags, charts and share links are deleted for good.', async () => { await S.api.rpc('journal_account_delete', { p_acc: k }); await refreshAccounts(); closeSheet(); render(); toast('Account deleted.'); }),

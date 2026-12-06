@@ -70,6 +70,8 @@ export const CARDS = {
   'setup health': h('pulse', 'Whether a setup still works.', 'Compares its last 20 trades with the ones before. Needs 40.', ''),
   'free check-up': h('upload', 'See your habits from a report, without signing up.', 'The file is read in your browser and not sent anywhere.', 'In MT5: History, right-click, Report, HTML.'),
   'accounts': h('user', 'The MetaTrader accounts linked to your journal.', 'Each has its own private token, shown once.', ''),
+  'connect metatrader 5': h('download', 'Link MetaTrader 5 to your journal.', 'Create a connection, put the program in MetaTrader 5, allow one web address, and paste your private code. After that every trade records itself.', 'It only reads trades. It cannot place, change or close any.'),
+  'metatrader 5 is connected': h('gauge', 'Your journal is receiving trades.', 'The panel on your chart says Synced. New trades appear within seconds.', 'Add another account below if you trade on more than one.'),
   'install in mt5': h('download', 'How to connect MetaTrader.', 'The program reads trades. It cannot place, change or close them.', ''),
   'your limits': h('shield', 'Your own rules.', 'MetaTrader receives them at its next sync. With the self-contract on, loosening waits 24 hours.', ''),
   'alerts to your phone': h('bell', 'Warnings by web push and Telegram.', 'Uses the connection on your account page. Quiet hours and a daily maximum apply.', ''),

@@ -26,7 +26,7 @@ export const SECTIONS = [
   ['insights', 'Insights', 'insight', [['playbook', 'Strategies'], ['insights', 'Patterns'], ['behaviour', 'Habits']]],
   ['improve', 'Improve', 'target', [['lab', 'Coach & lab'], ['challenge', 'Challenge']]],
   ['reports', 'Reports', 'report', [['reports', 'Reports']]],
-  ['setup', 'Setup', 'gear', [['setup', 'Connect & limits'], ['plan', 'Plan'], ['checkup', 'Report check-up']]],
+  ['setup', 'Connect', 'gear', [['setup', 'Connect MT5'], ['plan', 'Plan'], ['checkup', 'Report check-up']]],
 ];
 const PARENT = { trade: 'trades', day: 'calendar', report: 'reports', guide: 'home' };
 export function navigation(route, hidden = []) {
