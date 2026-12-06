@@ -663,15 +663,15 @@ async function accountView(id) {
 $('#acvx').onclick = () => { $('#acv').classList.add('hide'); $('#acvf').src = 'about:blank'; };
 
 // ---------- views ----------
-const TABS = [['orders', 'Orders'], ['visitors', 'Visitors'], ['funnel', 'Sign-ups'], ['licenses', 'Licenses'], ['health', 'Health'], ['customers', 'Customers'], ['journal', 'Journal'], ['proof', 'Proof Wall'], ['blog', 'Blog'], ['ai', 'AI'], ['social', 'Social'], ['support', 'Support'], ['email', 'Email'], ['revenue', 'Revenue'], ['marketing', 'Marketing'], ['affiliates', 'Affiliates'], ['settings', 'Plans & settings'], ['backtest', 'Backtest'], ['videos', 'Videos'], ['team', 'Team'], ['audit', 'Audit log']];
-const TAB_AREA = {orders: 'orders', visitors: 'visitors', funnel: 'visitors', licenses: 'licenses', health: 'health', customers: 'customers', journal: 'customers', proof: 'proof', blog: 'blog', ai: 'ai', social: 'social', support: 'support', email: 'email', revenue: 'revenue', marketing: 'marketing', affiliates: 'affiliates', backtest: 'backtest', videos: 'videos'};
+const TABS = [['orders', 'Orders'], ['visitors', 'Visitors'], ['funnel', 'Sign-ups'], ['licenses', 'Licenses'], ['health', 'Health'], ['usage', 'Usage'], ['customers', 'Customers'], ['journal', 'Journal'], ['proof', 'Proof Wall'], ['blog', 'Blog'], ['ai', 'AI'], ['social', 'Social'], ['support', 'Support'], ['email', 'Email'], ['revenue', 'Revenue'], ['marketing', 'Marketing'], ['affiliates', 'Affiliates'], ['settings', 'Plans & settings'], ['backtest', 'Backtest'], ['videos', 'Videos'], ['team', 'Team'], ['audit', 'Audit log']];
+const TAB_AREA = {orders: 'orders', visitors: 'visitors', funnel: 'visitors', licenses: 'licenses', health: 'health', usage: 'health', customers: 'customers', journal: 'customers', proof: 'proof', blog: 'blog', ai: 'ai', social: 'social', support: 'support', email: 'email', revenue: 'revenue', marketing: 'marketing', affiliates: 'affiliates', backtest: 'backtest', videos: 'videos'};
 const tabOk = k => !window.ME || window.ME.owner !== false || (TAB_AREA[k] && (window.ME.perms || []).includes(TAB_AREA[k]));
 function render() {
   const TABS_ALL = TABS; const TABS_OK = TABS_ALL.filter(([k]) => tabOk(k)); if (!tabOk(tab) && TABS_OK[0]) tab = TABS_OK[0][0];
   const waiting = data.orders.filter(o => o.status === 'paid_claimed').length;
   $('#tabs').innerHTML = TABS_OK.map(([k, n]) => `<button class="${tab === k ? 'on' : ''}" data-t="${k}">${n}${k === 'orders' && waiting ? `<span class="badge">${waiting}</span>` : ''}</button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b => b.onclick = () => { tab = b.dataset.t; render(); });
-  ({orders: vOrders, visitors: vVisitors, funnel: vFunnel, licenses: vLicenses, health: vHealth, customers: vCustomers, journal: () => window.vJournal(), proof: vProof, blog: vBlog, ai: vAi, social: vSocial, support: vSupport, email: vEmail, revenue: vRevenue, marketing: vMarketing, affiliates: vAffiliates, settings: vSettings, backtest: vBacktest, videos: vVideos, team: vTeam, audit: vAudit})[tab]();
+  ({orders: vOrders, visitors: vVisitors, funnel: vFunnel, licenses: vLicenses, health: vHealth, usage: () => window.vUsage(), customers: vCustomers, journal: () => window.vJournal(), proof: vProof, blog: vBlog, ai: vAi, social: vSocial, support: vSupport, email: vEmail, revenue: vRevenue, marketing: vMarketing, affiliates: vAffiliates, settings: vSettings, backtest: vBacktest, videos: vVideos, team: vTeam, audit: vAudit})[tab]();
   const vw = $('#view'); vw.classList.remove('enter'); void vw.offsetWidth; vw.classList.add('enter'); if (tab !== 'funnel') countUp(vw); markTiles(); supportBadge(); healthBadge();
 }
 const kx = (label, val, sub, color, hot, pre) => `<div class="kpi kx ${hot ? 'hot' : ''}">${label}<b ${color ? `style="color:${color}"` : ''} ${pre ? `data-pre="${pre}"` : ''} data-n="${val}">${val}</b>${sub ? `<span class="mute">${sub}</span>` : ''}</div>`;
@@ -2246,7 +2246,7 @@ start();
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
 </script>
-<script src="journal-admin.js?v=j20261206" defer></script><script src="fx.js?v=6" defer></script>
+<script src="journal-admin.js?v=j20261207" defer></script><script src="usage-admin.js?v=u20261207" defer></script><script src="fx.js?v=6" defer></script>
 <script src="../gate-fx.js?v=1" defer></script>
 <script src="fx2.js?v=4" defer></script>
 <script src="fx3.js?v=6" defer></script>
