@@ -55,7 +55,7 @@
     SW.innerHTML =
       '<button type="button" role="tab" data-hub="ea" class="' + (v === 'ea' ? 'on' : '') + '" aria-selected="' + (v === 'ea') + '" title="Your GoldTriEngine EA: licenses, results, orders">' + ic.ea + '<span>My EA</span></button>' +
       '<button type="button" role="tab" data-hub="journal" class="jr ' + (v === 'journal' ? 'on' : '') + '" aria-selected="' + (v === 'journal') + '" title="Your automatic trading journal">' + ic.jr + '<span>Journal</span>' + (acc.length ? (any ? '<i class="dot" title="Connected"></i>' : '') : '<i class="free">FREE</i>') + '</button>' +
-      '<a role="tab" class="pt" href="' + (pt ? 'partner.html' : 'partners.html') + '" title="' + (pt ? 'Your partner dashboard' : 'Earn by sharing GoldTriEngine') + '">' + ic.pt + '<span>Partner</span></a>';
+      (pt ? '<a role="tab" class="pt" href="partner.html" title="Your partner dashboard">' + ic.pt + '<span>Partner</span></a>' : '');
     BAR.dataset.hub = v; A.dataset.hub = v;
     SW.querySelectorAll('[data-hub]').forEach(function (b) { b.onclick = function () { choose(b.dataset.hub, true); }; });
   }
@@ -146,7 +146,7 @@
     }
     S.accounts = acc; S.plan = plan;
     var saved = null; try { saved = localStorage.getItem(KEY); } catch (e) {}
-    var first = /tab=|go=/.test(location.hash) ? 'ea' : /hub=journal/.test(location.hash) ? 'journal' : (!S.licence && acc.length) ? 'journal' : (S.licence && !acc.length) ? 'ea' : (saved === 'journal' || saved === 'ea') ? saved : 'ea';
+    var first = /tab=|go=/.test(location.hash) ? 'ea' : /hub=journal/.test(location.hash) ? 'journal' : /hub=ea/.test(location.hash) ? 'ea' : (!S.licence && acc.length) ? 'journal' : (S.licence && !acc.length) ? 'ea' : (saved === 'journal' || saved === 'ea') ? saved : 'ea';
     paintSwitch(); choose(first, false); place(); render();
   }
   addEventListener('hashchange', function () { if (/tab=|go=/.test(location.hash) && S.view === 'journal') choose('ea', false); });
