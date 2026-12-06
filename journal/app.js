@@ -520,7 +520,7 @@ async function readFile(file) {
 
 // ---------- setup ----------
 // ---------- connect MetaTrader 5: one guided path, nothing else competes with it ----------
-const API_HOST = 'https://api.goldtriengine.com';
+const API_HOST = 'https://ekljeyquxvlfbeadgszx.supabase.co';
 let watch = null;
 function connectCard() {
   const acc = S.accounts[0], has = !!acc, live = S.accounts.some(a => a.last_seen && Date.now() - new Date(a.last_seen) < 12e5);
