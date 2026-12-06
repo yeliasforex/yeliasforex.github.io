@@ -994,9 +994,10 @@ function createKeys() {
 
 // ---------- Sign-ups: follow-up (groups, status, notes, email templates) ----------
 const GRP = {new: ['New, not downloaded', 'p-info'], downloaded: ['Downloaded, not bought', 'p-warn'], order_waiting: ['Waiting for payment', 'p-warn'], cold: ['Quiet 14+ days', 'p-mute'],
-  key_unused: ['Has key, not started', 'p-info'], customer: ['Customer', 'p-ok'], expiring: ['Expiring soon', 'p-warn'], expired: ['License ended', 'p-bad']};
+  key_unused: ['Has key, not started', 'p-info'], customer: ['Customer', 'p-ok'], expiring: ['Expiring soon', 'p-warn'], expired: ['License ended', 'p-bad'],
+  journal_new: ['Journal, not connected', 'p-info'], journal_active: ['Journal, connected', 'p-ok']};
 const STATUS = [['new', 'New'], ['contacted', 'Contacted'], ['replied', 'Replied'], ['won', 'Won'], ['lost', 'Lost'], ['dont_contact', 'Do not contact']];
-const SUGGEST = {new: 'welcome', downloaded: 'downloaded', order_waiting: 'order_waiting', cold: 'cold', key_unused: 'key_unused', expiring: 'expiring', expired: 'expired'};
+const SUGGEST = {new: 'welcome', downloaded: 'downloaded', order_waiting: 'order_waiting', cold: 'cold', key_unused: 'key_unused', expiring: 'ren_14', expired: 'exp_14', journal_new: 'j1', journal_active: 'ja3', customer: 'cj_1'};
 const crm = {anim: 0, leads: [], tpls: [], stats: null, view: 'todo', q: '', sel: new Set()};
 const todayStr = () => new Date().toISOString().slice(0, 10);
 const isLead = l => !['customer', 'expiring', 'expired', 'key_unused'].includes(l.grp);
@@ -1012,12 +1013,18 @@ function autoCard() {
   const a = crm.auto; if (!a) return '';
   const on = a.enabled, fmtT = s => s ? new Date(s).toLocaleString([], {month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'}) : 'never';
   const nm = k => ((a.sequence.find(r => r.template === k) || {}).name) || k;
-  const TR = {lead: ['Signed up, has not downloaded', '#4f8ff7'], dl: ['Downloaded the EA, has not bought', '#e0a03a'], ord: ['Started an order, has not paid', '#f0c35a']};
-  const col = k => `<div class="seq" style="--c:${TR[k][1]}"><b>${TR[k][0]}</b>${a.sequence.filter(r => r.track === k).map(r => `<div class="sq"><u>${r.step}</u><span>${esc(r.subject)}<small>${r.step === 1 ? 'first email, ' + r.delay + ' day(s) after they ' + (k === 'lead' ? 'sign up' : k === 'dl' ? 'download' : 'start the order') : r.delay + ' days after the previous email'}</small></span></div>`).join('')}</div>`;
+  const TR = {lead: ['Signed up, has not downloaded', '#4f8ff7'], dl: ['Downloaded the EA, has not bought', '#e0a03a'], ord: ['Started an order, has not paid', '#f0c35a'],
+    jnew: ['Journal user, not connected yet', '#3cd2ff'], jact: ['Journal user, connected (then the EA)', '#9682ff'], cj: ['EA customers: the free journal', '#3fb27f']};
+  const WHEN = {lead: 'sign up', dl: 'download', ord: 'start the order', jnew: 'create the journal', jact: 'connect MT5', cj: 'start their licence'};
+  const EVK = {licence_before: ['EA licence ending', 'days before the end', '#e0a03a'], licence_after: ['EA licence ended', 'days after the end', '#e5534b'], journal_before: ['Journal Pro ending', 'days before the end', '#9682ff'], journal_after: ['Journal Pro ended', 'days after the end', '#8e9ab3']};
+  const evCol = k => `<div class="seq" style="--c:${EVK[k][2]}"><b>${EVK[k][0]}</b>${(a.events || []).filter(r => r.kind === k).map(r => `<div class="sq"><u>${r.days}</u><span>${esc(r.subject)}<small>${r.days} ${EVK[k][1]}${r.marketing ? ', promotional' : ', service'}</small></span></div>`).join('')}</div>`;
+  const col = k => `<div class="seq" style="--c:${TR[k][1]}"><b>${TR[k][0]}</b>${a.sequence.filter(r => r.track === k).map(r => `<div class="sq"><u>${r.step}</u><span>${esc(r.subject)}<small>${r.step === 1 ? 'first email, ' + r.delay + ' day(s) after they ' + WHEN[k] : r.delay + ' days after the previous email'}</small></span></div>`).join('')}</div>`;
   return `<div class="card auto ${on ? 'live' : ''}"><div class="row" style="margin:0 0 8px"><b>Automatic follow-up</b><span class="pill ${on ? 'p-ok' : 'p-mute'}">${on ? 'ON' : 'OFF'}</span><span style="flex:1"></span>
     <label class="sw"><input type="checkbox" id="au_on" ${on ? 'checked' : ''}><i></i></label></div>
-    <div class="mute" style="margin-bottom:12px">Every potential customer automatically gets the series for their status, 4 to 6 emails, 3 to 7 days apart. It stops when they buy, unsubscribe, or you mark them Won, Lost or Do not contact. People who already have a license are never emailed. Checked once a day. Sent today: <b>${a.sent_today}</b>. Last check: ${fmtT(a.last_run)}.</div>
-    <div class="seqs">${col('lead')}${col('dl')}${col('ord')}</div>
+    <div class="mute" style="margin-bottom:12px">Everyone automatically gets the series for where they are: potential customers (4 to 6 emails), journal users (connect first, then the EA step by step), and EA customers (the free journal, renewal reminders). Promotional emails stop when they unsubscribe or you mark them Won, Lost or Do not contact; service emails about their own plan still arrive. One email a day per person at most. Checked once a day. Sent today: <b>${a.sent_today}</b>. Last check: ${fmtT(a.last_run)}.</div>
+    <div class="seqs">${col('lead')}${col('dl')}${col('ord')}${col('jnew')}${col('jact')}${col('cj')}</div>
+    <div class="mute" style="margin:14px 0 6px"><b>Reminders around an end date</b> (each is sent once, a service e-mail about the person's own plan; the journal Pro ones also come on Telegram)</div>
+    <div class="seqs">${evCol('licence_before')}${evCol('licence_after')}${evCol('journal_before')}${evCol('journal_after')}</div>
     <div class="row" style="margin-top:12px"><button class="b" id="au_run" title="Runs the daily check right now">Run the check now</button><button class="b" id="tp2">Edit email wording</button></div>
     <div class="mute" style="margin-top:10px"><b>Would be sent in the next check (${a.due.length}${a.due.length >= 60 ? '+' : ''}):</b> ${a.due.length ? a.due.slice(0, 12).map(d => `<span class="pill">${esc(d.email)} &rarr; ${esc(nm(d.template))}</span>`).join(' ') : 'nobody right now'}</div>
     ${a.recent.length ? `<div class="mute" style="margin-top:8px"><b>Sent automatically (latest):</b> ${a.recent.slice(0, 8).map(d => `<span class="pill ${d.ok ? 'p-ok' : 'p-bad'}">${esc(d.email)} &middot; ${esc(nm(d.template))} &middot; ${fmtT(d.sent_at)}</span>`).join(' ')}</div>` : ''}</div>`;
@@ -1045,7 +1052,7 @@ function crmDraw() {
   const chips = [['todo', 'To follow up', count(due)], ['all', 'All sign-ups', L.length], ...Object.entries(GRP).map(([k, v]) => [k, v[0], count(l => l.grp === k)]), ['optout', 'Unsubscribed', count(l => l.optout)]];
   const rows = L.filter(l => (crm.view === 'todo' ? due(l) : crm.view === 'all' ? true : crm.view === 'optout' ? l.optout : crm.view === 'dl' ? !!l.last_download : crm.view === 'order' ? (l.open_order || l.licenses > 0) : crm.view === 'lic' ? l.licenses > 0 : l.grp === crm.view) && (!q || (String(l.email) + ' ' + String(l.full_name || '')).toLowerCase().includes(q) || String(l.note).toLowerCase().includes(q)));
   const since = st.first_download ? fmt(st.first_download).slice(0, 10) : null;
-  const GC = {new: '#4f8ff7', downloaded: '#e0a03a', order_waiting: '#f0c35a', cold: '#8b95a3', key_unused: '#7aa7ff', customer: '#3fb27f', expiring: '#e0a03a', expired: '#e5534b'};
+  const GC = {new: '#4f8ff7', downloaded: '#e0a03a', order_waiting: '#f0c35a', cold: '#8b95a3', key_unused: '#7aa7ff', customer: '#3fb27f', expiring: '#e0a03a', expired: '#e5534b', journal_new: '#3cd2ff', journal_active: '#9682ff'};
   const dl = L.filter(l => l.last_download).length, od = L.filter(l => l.open_order || l.licenses > 0).length, tot = Math.max(L.length, 1);
   const fun = [['Signed up', L.length, '#4f8ff7'], ['Downloaded the EA', dl, '#e0a03a'], ['Ordered', od, '#f0c35a'], ['Own a license', buyers, '#3fb27f']];
   const days = [...Array(30)].map((_, i) => { const d = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10); return L.filter(l => String(l.created_at).slice(0, 10) === d).length; });
