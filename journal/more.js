@@ -13,8 +13,8 @@ export function more(k) {
   const factorRows = c => c.factors.map((f, i) => `<button class="factor v-${f.verdict}" style="--i:${i}" ${f.n ? `data-act="ids" data-key="${f.ids.join(',')}"` : 'disabled'}><i></i><span><b>${esc(f.label)}</b><small>${f.verdict === 'few' ? `only ${plural(f.n, 'trade')} - 10 needed` : `${plural(f.n, 'trade')} · ${pct(f.winRate)} winners`}</small></span><em class="${f.verdict === 'few' ? '' : tone(f.avg)}">${f.n ? rr(f.avg) : '-'}</em></button>`).join('');
   function coachCard(at = now(), title = 'Your coach: the next trade') {
     const c = C.coach(S.a.trades, at, tz()); if (!S.a.stats.n) return '';
-    return card(title, `<div class="coach light-${LIGHT[c.level]}"><div class="beacon" aria-hidden="true"><i></i><i></i><i></i></div><p><b>${esc(C.coachHeadline(c))}</b>${c.level >= 0 ? `<small>Your average is ${rr(c.base)} a trade over ${c.history}. Each line is your record in a situation like this one.</small>` : `<small>${plural(c.history, 'trade')} so far.</small>`}</p></div>
-      ${c.level >= 0 ? `<div class="factors">${factorRows(c)}</div><p class="note keep">This describes your past. It does not say where the price will go.</p>` : ''}`, { cls: 'wide' });
+    return card(title, `<div class="coach light-${LIGHT[c.level]}"><div class="beacon" aria-hidden="true"><i></i><i></i><i></i></div><p><b>${esc(C.coachHeadline(c))}</b>${c.level >= 0 ? `<small>Average ${rr(c.base)} over ${plural(c.history, 'trade')}</small>` : `<small>${plural(c.history, 'trade')} so far.</small>`}</p></div>
+      ${c.level >= 0 ? `<div class="factors">${factorRows(c)}</div>` : ''}`, { cls: 'wide' });
   }
   function momentCard(t) {
     if (t.source === 'ea') return '';

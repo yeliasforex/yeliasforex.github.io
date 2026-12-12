@@ -91,10 +91,10 @@ async function refreshAccounts(pick) {
 
 function banner() {
   const b = $('#banner'); let h = '';
-  if (S.mode === 'demo') h = S.api?.signedIn ? `<b>Sample data.</b> These trades are made up. <a href="#setup"><b>Connect your MetaTrader 5</b></a> to see your own, in about two minutes.` : `<b>Sample data.</b> These trades are made up to show how the journal works. <a href="#setup"><b>Connect MetaTrader 5</b></a> or <a href="#checkup">check a report you already have</a>.`;
-  else if (S.mode === 'upload') h = `<b>Your uploaded report.</b> It stays in this browser unless you save it. Stop moves are unknown in a report, so some checks are limited.`;
+  if (S.mode === 'demo') h = `<b>Sample data.</b> <a href="#setup"><b>Connect MetaTrader 5</b></a>${S.api?.signedIn ? '' : ' or <a href="#checkup">check a report</a>'}`;
+  else if (S.mode === 'upload') h = `<b>Your uploaded report.</b> Stays in this browser.`;
   else if (S.mode === 'share') h = `<b>Shared journal, view only.</b> ${S.data.show_money ? '' : 'Money amounts are hidden by its owner.'} ${S.data.account.demo ? 'This is a demo account.' : ''}`;
-  else if (S.data.account.demo) h = '<b>Demo account.</b> Results are not from real money.';
+  else if (S.data.account.demo) h = '<b>Demo account.</b>';
   if (S.api?.view) { const w = S.api.who?.() || {}, lv = w.tier === 'basic' ? 'Basic' : w.plan?.src === 'trial' ? 'Pro, free year' : 'Pro'; h = `<b>Viewing ${esc(w.email || 'a customer')}'s journal</b>, exactly as they see it. Read only. Plan: <b>${lv}</b>${w.plan?.days_left != null ? `, ${w.plan.days_left} days left` : ''}. ` + h; }
   else if (S.mode === 'live') { const p = PL.banner(); if (p) h += (h ? ' ' : '') + p; }
   if (S.mode === 'live' && S.data.account.last_seen) { const mins = (Date.now() - new Date(S.data.account.last_seen)) / 60000; if (mins > 20) h += ` <b>MT5 last reported ${mins < 90 ? Math.round(mins) + ' minutes' : mins < 2880 ? Math.round(mins / 60) + ' hours' : Math.round(mins / 1440) + ' days'} ago.</b> Live protection is paused while it is closed.`; }
@@ -148,10 +148,9 @@ function headline(rep, st) {
 }
 function habitCard(view, rep) {
   const rows = rep.rows.map(r => { const v = r.net ?? r.totalR ?? 0; return { key: r.rule, label: r.name, value: v, tone: v > 0 ? 'risk' : null, text: amount(r.net, r.totalR),
-    sub: `${plural(r.n, 'trade')}${r.avgR != null ? ` · ${rr(r.avgR)} each` : ''}${r.worstR != null ? ` · worst ${rr(r.worstR)}` : ''}${v > 0 ? ' · paid, still risky' : ''}` }; });
+    sub: plural(r.n, 'trade') }; });
   const c = rep.clean;
-  return card('What mistakes cost', `${c.avgR != null ? `<p class="baseline">Compare with your clean trades: <b class="${tone(c.avgR)}">${rr(c.avgR)}</b> each, from ${c.n}.</p>` : ''}` + bars(rows.slice(0, 5), { act: 'rule' }) + (rows.length > 5 ? `<details class="more-rows"><summary>Show ${rows.length - 5} more</summary>${bars(rows.slice(5), { act: 'rule' })}</details>` : '') + outcomes(view.flags) +
-    '<p class="note">A trade with two flags appears in both rows. An amber total is what those trades earned; it does not show the habit helps. These are associations, not what would have happened otherwise.</p>',
+  return card('What mistakes cost', `${c.avgR != null ? `<p class="baseline">Compare with your clean trades: <b class="${tone(c.avgR)}">${rr(c.avgR)}</b> each, from ${c.n}.</p>` : ''}` + bars(rows.slice(0, 5), { act: 'rule' }) + (rows.length > 5 ? `<details class="more-rows"><summary>Show ${rows.length - 5} more</summary>${bars(rows.slice(5), { act: 'rule' })}</details>` : '') + outcomes(view.flags) ,
     { aside: rep.flagged.n ? `<button class="link" data-act="allflagged">${plural(rep.flagged.n, 'flagged trade')}</button>` : '' });
 }
 function delta(now, before, fmt, better = 1) {
@@ -190,13 +189,13 @@ function home() {
     : '<div class="empty">No costly habit in the last 30 days.</div>', { cls: 'focus' });
   const cmp = (k, fmt, better) => was ? delta(st[k], was[k], fmt, better) : '';
   const tiles = card('Results', st.n ? `<div class="tiles">${[
-    ['Net result', st.money ? money(st.net) : rr(st.net), tone(st.net), 'all', st.money && !S.money ? '' : cmp('net', x => st.money ? money(x, false) : rr(x))],
+    ['Total result', st.money ? money(st.net) : rr(st.net), tone(st.net), 'all', st.money && !S.money ? '' : cmp('net', x => st.money ? money(x, false) : rr(x))],
     ['Win rate', pct(st.winRate), '', 'wins', cmp('winRate', x => Math.round(x * 100) + ' pts')],
-    ['Profit factor', st.profitFactor == null ? '-' : st.profitFactor === Infinity ? 'no losses' : st.profitFactor.toFixed(2), '', 'all', cmp('profitFactor', x => x.toFixed(2))],
-    ['Average per trade', rr(st.expectancyR), tone(st.expectancyR), 'all', cmp('expectancyR', x => x.toFixed(2) + 'R')],
-    ['Largest fall', st.money ? money(st.maxDrawdown, false) : rr(st.maxDrawdown), '', 'losses', ''],
-    ['Longest losing run', st.maxLossStreak, '', 'losses', cmp('maxLossStreak', x => x, -1)]]
-    .map(([k, text, cl, key, d]) => `<button class="tile" data-act="tiles" data-key="${key}"><small>${k}</small><b class="${cl}">${esc(text)}</b>${d}${k === 'Net result' ? spark(st.curve) : k === 'Win rate' ? donut(st.winRate) : ''}</button>`).join('')}</div>${was ? `<p class="note">Arrows compare with the ${S.period} days before.</p>` : ''}` : `<div class="empty">No closed trades ${spanText()}.</div>`, { cls: 'wide results' });
+    ['Wins vs losses', st.profitFactor == null ? '-' : st.profitFactor === Infinity ? 'no losses' : st.profitFactor.toFixed(2), '', 'all', cmp('profitFactor', x => x.toFixed(2))],
+    ['Average trade', rr(st.expectancyR), tone(st.expectancyR), 'all', cmp('expectancyR', x => x.toFixed(2) + 'R')],
+    ['Biggest drop', st.money ? money(st.maxDrawdown, false) : rr(st.maxDrawdown), '', 'losses', ''],
+    ['Losing streak', st.maxLossStreak, '', 'losses', cmp('maxLossStreak', x => x, -1)]]
+    .map(([k, text, cl, key, d]) => `<button class="tile" data-act="tiles" data-key="${key}"><small>${k}</small><b class="${cl}">${esc(text)}</b>${d}${k === 'Total result' ? spark(st.curve) : k === 'Win rate' ? donut(st.winRate) : ''}</button>`).join('')}</div>${was ? `<p class="note">Arrows compare with the ${S.period} days before.</p>` : ''}` : `<div class="empty">No closed trades ${spanText()}.</div>`, { cls: 'wide results' });
   const recent = card('Latest trades', a.trades.length ? `<div class="list">${[...a.trades].reverse().slice(0, 5).map(tradeRow).join('')}</div>` : '<div class="empty">No trades yet.</div>', { aside: '<button class="link" data-act="go" data-key="trades">All trades</button>', cls: 'wide' });
   const brief = S.mode === 'upload' || S.mode === 'share' ? '' : X.coachCard();
   const sect = (t, sub) => `<div class="sect reveal"><h2>${t}</h2>${sub ? `<span>${sub}</span>` : ''}</div>`;
@@ -231,12 +230,12 @@ function insights() {
 }
 function spiralCard() {
   const list = I.spirals(S.a.trades, S.a.flags, tz()).slice(0, 5);
-  return card('Spirals', list.length ? `<p class="muted">A loss followed the same day by flagged trades with no clean trade between, worst first.</p>${list.map(c => `<div class="spiral"><header><button class="link" data-act="playday" data-key="${c.day}">${dayName(c.day)} · play</button><span class="${tone(c.net ?? c.r)}">${amount(c.net, c.r)} after the first loss</span></header><div class="chain">${c.steps.map((s, i) => `${i ? '<i class="link-line"></i>' : ''}<button class="node ${(s.t.net ?? s.t.r) >= 0 ? 'win' : 'loss'}" style="--i:${i}" data-act="trade" data-key="${s.t.position_id}"><b>${amount(s.t.net, s.t.r)}</b><small>${when(s.t.open_time).slice(-5)}</small><small>${esc(s.rules[0] ? ruleName(s.rules[0]) : 'first loss')}</small></button>`).join('')}</div></div>`).join('')}` : '<div class="ok-note">No spiral found: no loss was followed by flagged trades.</div>', { cls: 'wide' });
+  return card('Spirals', list.length ? `${list.map(c => `<div class="spiral"><header><button class="link" data-act="playday" data-key="${c.day}">${dayName(c.day)} · play</button><span class="${tone(c.net ?? c.r)}">${amount(c.net, c.r)} after the first loss</span></header><div class="chain">${c.steps.map((s, i) => `${i ? '<i class="link-line"></i>' : ''}<button class="node ${(s.t.net ?? s.t.r) >= 0 ? 'win' : 'loss'}" style="--i:${i}" data-act="trade" data-key="${s.t.position_id}"><b>${amount(s.t.net, s.t.r)}</b><small>${when(s.t.open_time).slice(-5)}</small><small>${esc(s.rules[0] ? ruleName(s.rules[0]) : 'first loss')}</small></button>`).join('')}</div></div>`).join('')}` : '<div class="ok-note">No spiral found: no loss was followed by flagged trades.</div>', { cls: 'wide' });
 }
 function simCard() {
   const present = [...new Set(S.a.flags.filter(E.priced).map(f => f.rule))];
   if (!present.length) return '';
-  return card('Habit simulator', `<p class="muted">Choose habits to see your line without those trades.</p><div class="chipset">${present.map(r => `<button class="pill ${S.off?.has(r) ? 'on' : ''}" aria-pressed="${!!S.off?.has(r)}" data-act="sim" data-key="${r}">${esc(ruleName(r))}</button>`).join('')}</div><div id="sim-out"></div>`, { cls: 'wide' });
+  return card('Habit simulator', `<div class="chipset">${present.map(r => `<button class="pill ${S.off?.has(r) ? 'on' : ''}" aria-pressed="${!!S.off?.has(r)}" data-act="sim" data-key="${r}">${esc(ruleName(r))}</button>`).join('')}</div><div id="sim-out"></div>`, { cls: 'wide' });
 }
 function runSim() {
   const out = $('#sim-out'); if (!out) return;
@@ -363,7 +362,7 @@ function strategySheet(id) {
     ${myNames().length ? `<h4>Your strategies</h4><div class="chipset">${myNames().map(n => pick(n)).join('')}</div>` : ''}
     <h4>All strategies</h4><div class="chipset">${RD.SETUPS.filter(n => !shown.has(n) && !n.startsWith('GoldTriEngine')).map(n => pick(n)).join('')}</div>
     <h4>Create your own tag</h4><div class="row"><input id="own-name" maxlength="40" placeholder="For example: London sweep"><button class="btn small" data-act="strat-own" data-key="${t.position_id}">Save</button></div>
-    <p class="muted">Your tags build your personal playbook. After a few trades with one tag, the journal recognises similar setups under that name.</p>`);
+    `);
 }
 // one answer: kept with a fingerprint of the chart, so learning still works after the chart itself is gone
 async function saveStrategy(id, name, note) {
@@ -441,12 +440,12 @@ function reports() {
   const w = S.a.week;
   const stories = w ? [
     ['This week', `<p class="big ${tone(w.stats.net)}">${w.stats.money ? money(w.stats.net) : rr(w.stats.net)}</p><p>${plural(w.stats.n, 'trade')} · ${pct(w.stats.winRate)} winners · habit grade ${E.letter(w.grade)}</p>`, 'all'],
-    ['One strength', `<p class="mid">${esc(w.strength)}</p><p class="muted">Share of grade points earned.</p>`, 'good'],
+    ['One strength', `<p class="mid">${esc(w.strength)}</p>`, 'good'],
     ['One mistake', `<p class="mid">${esc(w.mistake)}</p>${w.mistakeNet != null ? `<p class="${tone(w.mistakeNet)}">${money(w.mistakeNet)} on those trades</p>` : ''}`, 'bad'],
     ['One action', `<p class="mid">${esc(w.action)}</p>`, 'act']] : [];
   const story = card('Weekly report', w ? `<div class="stories" tabindex="0">${stories.map(([t, b, k], i) => `<article class="story k-${k}" style="--i:${i}"><small>${t}</small>${b}</article>`).join('')}</div><div class="pager"><button class="icon-btn" data-act="story" data-key="-1" aria-label="Previous card">&#8249;</button><button class="icon-btn" data-act="story" data-key="1" aria-label="Next card">&#8250;</button></div>` : '<div class="empty">No closed trades in the last 7 days.</div>', { cls: 'wide' });
   const replayList = [...S.a.trades].filter(t => t.close_time > S.a.now - 7 * 86400 && t.flags.some(E.counts) && val(t) < 0).sort((x, y) => val(x) - val(y)).slice(0, 5);
-  const mistakes = card('Mistake replay', replayList.length ? `<p class="muted">The week's costliest flagged trades, worst first.</p><div class="list">${replayList.map(tradeRow).join('')}</div>` : '<div class="empty">No costly flagged trade this week.</div>');
+  const mistakes = card('Mistake replay', replayList.length ? `<div class="list">${replayList.map(tradeRow).join('')}</div>` : '<div class="empty">No costly flagged trade this week.</div>');
   const share = card('Share card', `<canvas id="sharecard" width="1080" height="1080" aria-label="Share card preview"></canvas>${w && w.stats.money && w.stats.totalR != null && w.stats.net * w.stats.totalR < 0 ? '<p class="note keep center">This week your money and your R point opposite ways, because your trade sizes differed. The card shows R, so no money is revealed.</p>' : ''}<p class="note">Percent, R and grade only. No money, account number or broker. R measures each trade against its own risk, so it can differ from the money result when trade sizes differ.</p><div class="share-actions"><button class="btn small" data-act="download-card">Download image</button></div>`);
   const exp = card('Export', `<p>Your trades and flags as a file you own. The JSON file can also be given to your own AI assistant.</p><div class="row"><button class="btn small" data-act="export" data-key="csv">CSV</button><button class="btn ghost small" data-act="export" data-key="json">JSON</button></div>`);
   const monthly = card('Monthly report', '<p>One clean page for you, a mentor or a funded-account review.</p><button class="btn small" data-act="go" data-key="report">Open the report</button>', { cls: 'wide' });
@@ -510,7 +509,7 @@ function runPre() {
 
 // ---------- check-up ----------
 function checkup() {
-  return card('Free check-up', `<p class="lead">Drop your MT5 history report and see your habits in seconds. Nothing is installed and the file stays in your browser.</p>
+  return card('Free check-up', `
     <label class="drop" id="drop"><input type="file" accept=".html,.htm,.csv,.txt,.tsv" data-change="file"><b>Choose or drop a report</b><span>MT5: History tab, right-click, Report, HTML</span></label>
     <label class="field">Your broker's server time is UTC<select id="offset">${Array.from({ length: 27 }, (_, i) => i - 12).map(h => `<option value="${h}" ${h === 2 ? 'selected' : ''}>${h >= 0 ? '+' : ''}${h} hours</option>`).join('')}</select></label>
     <ol class="steps"><li>In MT5 open the <b>History</b> tab and choose the period.</li><li>Right-click, then <b>Report</b>, then <b>HTML</b>.</li><li>Choose that file here.</li></ol>`, { cls: 'narrow' });
@@ -530,7 +529,7 @@ const API_HOST = 'https://ekljeyquxvlfbeadgszx.supabase.co';
 let watch = null;
 function connectCard() {
   const fresh = S.newToken && S.accounts.find(a => a.id === S.newToken.id);
-  const top = fresh ? card(`New connection: ${esc(fresh.name)}`, `<p class="lead">Paste this code into the GTE_Journal program of <b>this MT5 account only</b>. Every MT5 account needs its own code.</p>
+  const top = fresh ? card(`New connection: ${esc(fresh.name)}`, `<p class="lead">Paste this code into the program of <b>this MT5 account only</b>.</p>
     <div class="cx-code"><code>${esc(S.newToken.token)}</code><button class="btn small" data-act="copy" data-key="${esc(S.newToken.token)}">Copy code</button></div>
     <p class="note">Copy it now: for your safety it is shown only once. If you lose it, create a new connection.</p>
     <ol class="cx-mini"><li>Install the program in that MT5 (the same file for every account) and restart MT5: <a href="download/GTE_Journal.ex5" download>download</a>.</li><li>In that MT5 open <b>Tools &gt; Options &gt; Expert Advisors</b>, tick <b>Allow WebRequest for listed URL</b> and add <code>${API_HOST}</code>.</li><li>Drag <b>GTE_Journal</b> onto any chart, open <b>Inputs</b> and paste the code into <b>Token</b>. A <b>Connected</b> pop-up appears in MT5.</li></ol>`, { cls: 'wide cx-new' }) : '';
@@ -546,13 +545,13 @@ function connectBase(hideCode) {
   }
   const step = (n, state, title, body) => `<li class="cx-step ${state}"><b class="cx-n">${n}</b><div><h3>${title}</h3>${body}</div></li>`;
   const s1 = has ? step(1, 'done', 'Your connection is ready', `<p class="muted">Name: <b>${esc(acc.name)}</b></p>`)
-    : step(1, 'on', 'Create your connection', `<div class="row"><input id="acc-name" maxlength="60" value="My MT5" aria-label="A name for you, for example My MT5"><button class="btn" data-act="add-account">Create connection</button></div><p class="muted">It gives you a private code that links MetaTrader 5 to your journal. The name is only for you.</p>`);
+    : step(1, 'on', 'Create your connection', `<div class="row"><input id="acc-name" maxlength="60" value="My MT5" aria-label="A name for you, for example My MT5"><button class="btn" data-act="add-account">Create connection</button></div>`);
   const s2 = step(2, has ? 'on' : '', 'Get the program', `<p><a class="btn ${has ? '' : 'ghost'}" href="download/GTE_Journal.ex5" download>Download GTE_Journal</a></p><p class="muted">In MetaTrader 5 choose <b>File &gt; Open Data Folder</b>, open <b>MQL5</b> then <b>Experts</b>, and put the file there. Then restart MetaTrader 5. The program only reads your trades; it cannot place or change any.</p>`);
   const s3 = step(3, has ? 'on' : '', 'Allow it to connect', `<p>In MetaTrader 5 choose <b>Tools &gt; Options &gt; Expert Advisors</b>, tick <b>Allow WebRequest for listed URL</b> and add this address:</p><p class="cx-copy"><code>${API_HOST}</code><button class="btn ghost small" data-act="copy" data-key="${API_HOST}">Copy</button></p>`);
   const s4 = step(4, has ? 'on' : '', 'Start it and paste your code', `<p>Drag <b>GTE_Journal</b> from the Navigator list onto any chart. In the window that opens, open <b>Inputs</b> and paste your connection code into <b>Token</b>.</p>${code ? `<div class="cx-code"><code>${esc(code)}</code><button class="btn small" data-act="copy" data-key="${esc(code)}">Copy code</button></div><p class="note">Copy it now: for your safety it is shown only once. Lost it later? Press New code.</p>` : has ? `<p class="muted">Your code was shown when you created the connection. Lost it? <button class="link" data-act="rotate" data-key="${esc(acc.id)}">Get a new code</button></p>` : '<p class="muted">Your code appears here after step 1.</p>'}<div id="token-out"></div>`);
   const wait = has ? `<div class="cx-wait" role="status"><span class="cx-pulse" aria-hidden="true"></span><span><b>Waiting for MetaTrader 5.</b> When the panel on your chart says Synced, this page turns green by itself.</span></div>` : '';
   setTimeout(startWatch, 0);
-  return card('Connect MetaTrader 5', `<p class="lead">Four short steps, about two minutes. Your trades then record themselves.</p><ol class="cx">${s1}${s2}${s3}${s4}</ol>${wait}`, { cls: 'wide cx-card' });
+  return card('Connect MetaTrader 5', `<ol class="cx">${s1}${s2}${s3}${s4}</ol>${wait}`, { cls: 'wide cx-card' });
 }
 function startWatch() {
   clearInterval(watch); watch = null;

@@ -83,6 +83,11 @@ export const CARDS = {
 
 // keyed by the label of a single figure
 export const FIGURES = {
+  'total result': 'Everything your closed trades made or lost, after commission and swap.',
+  'wins vs losses': 'Money won divided by money lost (the profit factor). Above 1 means your wins were bigger than your losses overall.',
+  'average trade': 'What an average trade made, in R (the result divided by the amount you risked).',
+  'biggest drop': 'The biggest fall from a high point of your running result.',
+  'losing streak': 'The most losing trades in a row.',
   'net result': 'Total profit and loss of closed trades, after commission and swap.',
   'net': 'Total profit and loss, after costs.',
   'win rate': 'Share of closed trades that made money.', 'winners': 'Share of trades that made money.',
