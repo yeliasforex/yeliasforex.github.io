@@ -17,6 +17,7 @@ Key facts:
 - Risk notice: trading involves substantial risk of loss. Backtests are simulations and past results do not guarantee future results. Nothing published by GoldTriEngine is financial advice or a trade signal.
 
 ## Main pages
+- [Free trading journal: sign-up page](https://goldtriengine.com/journal/start.html): create a free automatic journal for MetaTrader 5, with revenge-trade alerts
 - [GTE Auto Journal app](https://goldtriengine.com/journal/): sign in to the journal web app, or try it with sample data
 - [Free MT5 trading journal](https://goldtriengine.com/free-mt5-trading-journal.html): the GTE Auto Journal: automatic journal for MetaTrader 5, habit grades, revenge-trade alerts, replays; free first year, Basic free forever
 - [Gold EA: VPS or PC](https://goldtriengine.com/gold-ea-vps-or-pc.html): what an MT5 EA needs to run, PC versus VPS, setup checklist
