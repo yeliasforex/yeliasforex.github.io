@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Stop or Remove an EA Safely Without Losing Control of Open Trades | GoldTriEngine</title>
+<meta name="description" content="Turning an EA off does not close its trades. Learn what stays on the broker&#x27;s server, what stops working, and a safe order of steps to stop an EA on MT5.">
+<link rel="canonical" href="https://goldtriengine.com/blog/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades/">
+<meta name="author" content="Yelias">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldTriEngine">
+<meta property="og:title" content="How to Stop or Remove an EA Safely Without Losing Control of Open Trades | GoldTriEngine">
+<meta property="og:description" content="Turning an EA off does not close its trades. Learn what stays on the broker&#x27;s server, what stops working, and a safe order of steps to stop an EA on MT5.">
+<meta property="og:url" content="https://goldtriengine.com/blog/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades/">
+<meta property="og:image" content="https://goldtriengine.com/blog/img/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades.png?v=20261108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Stop or Remove an EA Safely Without Losing Control of Open Trades | GoldTriEngine">
+<meta name="twitter:description" content="Turning an EA off does not close its trades. Learn what stays on the broker&#x27;s server, what stops working, and a safe order of steps to stop an EA on MT5.">
+<meta name="twitter:image" content="https://goldtriengine.com/blog/img/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades.png?v=20261108">
+<link rel="alternate" type="application/rss+xml" title="GoldTriEngine blog" href="/blog/feed.xml">
+
+
+<meta name="theme-color" content="#F4F6FB">
+<meta property="og:site_name" content="GoldTriEngine">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261101m2">
+<link rel="stylesheet" href="/wow.css?v=20261101m2">
+<link rel="stylesheet" href="/theme.css?v=20261021app5">
+<link rel="stylesheet" href="/blog.css?v=20261108bl4">
+<link rel="stylesheet" href="/blog-pro.css?v=20261108bl4">
+<script src="/theme.js?v=20261130saf"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GoldTriEngine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js?v=20261130ln" defer></script><script src="/track.js?v=20261021app5" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+<link rel="stylesheet" href="/pub-ds.css?v=12">
+<link rel="stylesheet" href="/pub-tone.css?v=2">
+<link rel="stylesheet" href="/pub-premium.css?v=7">
+<link rel="stylesheet" href="/pub-wow.css?v=36">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Stop or Remove an EA Safely Without Losing Control of Open Trades","description":"Turning an EA off does not close its trades. Learn what stays on the broker's server, what stops working, and a safe order of steps to stop an EA on MT5.","image":["https://goldtriengine.com/blog/img/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades.png"],"datePublished":"2026-12-22","dateModified":"2026-12-22","author":{"@type":"Person","name":"Yelias"},"publisher":{"@type":"Organization","name":"GoldTriEngine","logo":{"@type":"ImageObject","url":"https://goldtriengine.com/icon-192.png"}},"mainEntityOfPage":"https://goldtriengine.com/blog/how-to-stop-or-remove-an-ea-safely-without-losing-control-of-trades/","articleSection":"EA Education","wordCount":439,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldtriengine.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldtriengine.com/blog/"},{"@type":"ListItem","position":3,"name":"EA Education","item":"https://goldtriengine.com/blog/category/ea-education/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does removing an EA close my trades?","acceptedAnswer":{"@type":"Answer","text":"No. Open positions stay open. Close them yourself or leave them protected by a stop loss on the position."}},{"@type":"Question","name":"Will my stop loss still work if the computer is off?","acceptedAnswer":{"@type":"Answer","text":"A stop loss placed on the position is held on the broker's server, so it can trigger while your computer is off. Logic that lives inside the EA does not."}},{"@type":"Question","name":"How do I remove an EA from a chart?","acceptedAnswer":{"@type":"Answer","text":"Right-click the chart, choose Expert List, select the EA and press Remove."}},{"@type":"Question","name":"Can two copies of an EA run on the same account?","acceptedAnswer":{"@type":"Answer","text":"They can, but they may open duplicate trades or interfere with each other, so run only one unless the design allows it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="GoldTriEngine home"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/index.html#account">Live account</a><a href="/index.html#how">How it works</a><a href="/index.html#backtest">Backtest</a><a href="/free-backtest.html">Free EA</a><a href="/index.html#journal">Free journal <span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff;vertical-align:2px">NEW</span></a><a href="/pricing.html">Pricing</a><a href="/guide.html">Guide</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/my-account.html">My account</a><a class="pill" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener"><span class="dot"></span>Watch live</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="bl-wrap"><header class="bl-head"><nav class="bl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <a href="/blog/category/ea-education/">EA Education</a> <span>/</span> <span>How to Stop or Remove an EA Safely Without Losing Control of Open Trades</span></nav><a class="bl-chip" href="/blog/category/ea-education/"><i></i>EA Education</a><h1>How to Stop or Remove an EA Safely Without Losing Control of Open Trades</h1><p class="bl-answer">Switching off Algo Trading or removing an EA stops new decisions, but open positions stay open. Stop-loss and take-profit levels set on the trade remain on the broker&#x27;s server, while any logic inside the EA, such as moving stops, stops working. Decide what to do with open trades first.</p><div class="bl-meta"><span><b>Yelias</b></span><span>Published 22 December 2026</span><span>2 min read</span></div></header><div class="bl-grid"><article class="bl-body"><h2 id="what-stops-and-what-stays">What stops and what stays</h2>
+<div class="bl-tw"><table><thead><tr><th>Item</th><th>After you stop the EA</th></tr></thead><tbody><tr><td class="">Open positions</td><td class="">Remain open until closed by you, the stop or the target</td></tr><tr><td class="">Stop loss and take profit on a trade</td><td class="">Stay on the broker&#x27;s server</td></tr><tr><td class="">Trailing or breakeven logic inside the EA</td><td class="">Stops working</td></tr><tr><td class="">Pending orders</td><td class="">Stay on the server until filled, expired or deleted</td></tr><tr><td class="">New entries</td><td class="">No longer opened</td></tr></tbody></table></div><figcaption>Server-side levels keep working even if your computer is off.</figcaption>
+<h2 id="a-safe-order-of-steps">A safe order of steps</h2>
+<ol class="bl-steps"><li>Look at the <strong>Trade</strong> tab and write down every open position and pending order.</li><li>Decide for each one: keep it with its stop and target, or close it now.</li><li>If you keep it, check that it has a <strong>stop loss</strong> set on the position itself.</li><li>Delete pending orders you no longer want.</li><li>Turn off the <strong>Algo Trading</strong> button, or right-click the chart, choose Expert List, and remove the EA.</li><li>Check again after a few minutes that nothing new appears.</li></ol>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li>Closing MetaTrader and assuming the trades are gone. They are not.</li><li>Relying on a trailing stop that only runs inside the terminal. It stops when the program closes.</li><li>Removing an EA while a news release is due and leaving a position without a stop.</li></ul>
+<p>If you only want a pause for a news event, many traders switch Algo Trading off for that window and keep server-side stops in place. If the EA manages exits itself, ask the seller how it behaves when paused before you need to know.</p>
+<h2 id="before-a-planned-shutdown">Before a planned shutdown</h2>
+<p>If you know you will stop the robot, for a holiday, a move to another computer or an update, plan it a day ahead. Check whether the strategy normally closes positions at a certain time, and avoid switching off in the middle of a sequence that depends on the program watching the market. When you restart, confirm that the EA recognises positions it opened before: it uses its magic number to find them, so changing settings can leave them unmanaged. Look at the Experts tab for the startup messages, and compare the open positions with your written list. Moving to a new VPS needs the same care. Install, copy the settings file, test on demo and only then switch the live one over, so two copies never trade the same account at once.</p>
+<ul><li>Write down open positions and stops.</li><li>Run only one copy per account.</li><li>Read the startup messages after restart.</li></ul>
+<aside class="bl-call warn"><b class="t">Check the position, not the chart</b><p>The only proof of what is protected is the position line in the Trade tab: the S/L and T/P columns. If S/L is empty, the position has no stop on the server.</p></aside><h2 id="faq">Frequently asked questions</h2><div class="bl-faq"><details><summary>Does removing an EA close my trades?</summary><p>No. Open positions stay open. Close them yourself or leave them protected by a stop loss on the position.</p></details><details><summary>Will my stop loss still work if the computer is off?</summary><p>A stop loss placed on the position is held on the broker&#x27;s server, so it can trigger while your computer is off. Logic that lives inside the EA does not.</p></details><details><summary>How do I remove an EA from a chart?</summary><p>Right-click the chart, choose Expert List, select the EA and press Remove.</p></details><details><summary>Can two copies of an EA run on the same account?</summary><p>They can, but they may open duplicate trades or interfere with each other, so run only one unless the design allows it.</p></details></div><h2 id="sources">Sources and method</h2><ul class="bl-src"><li>General market conventions and MetaTrader 5 behaviour. Brokers differ in server time, contract size, hours and rules, so check your own broker. Examples use made-up or formula-computed numbers and are education, not advice.</li></ul><div class="bl-author"><div class="av">Y</div><p><b>Yelias</b>, GoldTriEngine. We trade gold with an automated EA and publish every trade in public. Everything here is built from that live data. <a href="/index.html#account">See the live account</a> or <a href="/pricing.html">the EA</a>.</p></div><div class="bl-disc"><b>Not financial advice.</b> This is education and research, not a recommendation to buy or sell anything. Trading gold and CFDs carries a high risk of loss, and past results, back-tests and forecasts do not guarantee future results. Read our <a href="/risk.html">risk disclaimer</a>. Numbers in this article are computed by our own software from our own price data and trading account; drafting is assisted by AI. Written under the name Yelias.</div></article><aside class="bl-aside"><nav class="bl-toc" aria-label="On this page"><b>On this page</b><a href="#what-stops-and-what-stays">What stops and what stays</a><a href="#a-safe-order-of-steps">A safe order of steps</a><a href="#common-mistakes">Common mistakes</a><a href="#before-a-planned-shutdown">Before a planned shutdown</a><a href="#faq">Frequently asked questions</a><a href="#sources">Sources and method</a></nav><div class="bl-side-cta"><p>Watch the same EA trade gold live, 24/5, with every entry and exit explained.</p><a class="btn primary" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Watch live</a></div></aside></div></div><div class="bl-wrap"><section class="bl-related"><h2>Keep reading</h2><div class="bl-cards"><a class="bl-card" href="/blog/stop-loss-placement-using-the-average-true-range/"><span class="bl-chip"><i></i>Risk &amp; Money</span><h3>Stop-Loss Placement Using the Average True Range (ATR)</h3><p>A stop that ignores volatility is either too tight or too loose. Learn how the average true range sets a stop that adapts to the market, with worked examples.</p><div class="bl-meta"><span>3 Dec 2026</span><span>2 min read</span></div></a><a class="bl-card" href="/blog/vps-for-metatrader-5-do-you-need-one/"><span class="bl-chip"><i></i>EA Education</span><h3>VPS for MetaTrader 5: Do You Need One to Run an EA?</h3><p>A VPS keeps MetaTrader running day and night so an EA never misses a trade. Learn what it does, when you need one, what to look for and the common setup mistakes.</p><div class="bl-meta"><span>9 Dec 2026</span><span>2 min read</span></div></a></div></section></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/./"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+        <p style="margin:16px 0 0;max-width:30ch">A gold (XAUUSD) Expert Advisor for MetaTrader 5, trading live in public, 24/5.</p>
+      </div>
+      <div><h4>Watch</h4><ul><li><a href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Live stream</a></li><li><a href="https://www.youtube.com/@GoldTriEngine" rel="noopener">YouTube channel</a></li><li><a href="https://www.tiktok.com/@goldtriengine" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://t.me/+l7QyD_fRy25mNWJl" rel="noopener">Telegram channel</a></li><li><a href="/contact.html">Contact &amp; support</a></li><li><a href="/stream-bot.html">Stream software</a></li><li><a href="https://t.me/GoldTriEngine_Support" rel="noopener">Support</a></li><li><a href="https://www.myfxbook.com/portfolio/goldtriengine/12235544" rel="noopener">Myfxbook</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/pricing.html">Pricing</a></li><li><a href="/free-mt5-trading-journal.html">Free MT5 trading journal</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/blog/">Blog &amp; Academy</a></li><li><a href="/guide.html">How to judge a gold EA</a></li><li><a href="/gold-ea-mt5.html">Gold EA for MT5</a></li><li><a href="/best-gold-ea-mt5.html">Best gold EA? 10 checks</a></li><li><a href="/goldtriengine-review.html">Review: is it legit?</a></li><li><a href="/fusion-markets-ic-markets-gold-ea.html">Fusion and IC Markets</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/apps.html">Get the app</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+    </div>
+    <p class="risk">© 2026 GoldTriEngine · Built by Yelias · Contact: <a href="/contact.html">contact page</a> or Telegram <a href="https://t.me/GoldTriEngine_Support">@GoldTriEngine_Support</a><br>
+    Trading involves substantial risk of loss. Nothing on this site is financial advice, a trade signal or a promise of profit. Backtest results are simulated, and past results do not guarantee future results. Broker links on this site are affiliate links. The stream's voice host is AI-generated.</p>
+  </div>
+</footer>
+<a class="fab" href="https://t.me/GoldTriEngine_Support" rel="noopener" aria-label="Message GoldTriEngine on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM8.9 14.1l9.8-6.2c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.5z"/></svg><span>Contact us</span></a>
+<script src="/site.js?v=20261021app5" defer></script><script src="/pwnav.js?v=20261130ln" defer></script><script src="/growth.js?v=20261206jr" defer></script>
+<script src="/wow.js?v=20261130ln" defer></script>
+<script src="/chat.js?v=20261130ln" defer></script>
+<script src="/pub-ds-page.js?v=3" defer></script><script src="/partner-track.js?v=20261102p1" defer></script><script src="/pub-wow.js?v=11" defer></script>
+<script src="/pub-social.js?v=2" defer></script><script src="/blog.js?v=20261108bl4" defer></script>
+<script src="/blog-pro.js?v=20261108bl4" defer></script>
+</body>
+</html>
