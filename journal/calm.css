@@ -1,0 +1,74 @@
+/* calm.css: one quiet visual layer over journal.css. Flatter cards, bigger type, more air, fewer decorations.
+   Remove the <link> to this file to go back to the old look. */
+:root{--bg:#fafbfd;--surface:#fff;--surface2:#f5f7fb;--line:#e5e9f1;--ink:#161a26;--soft:#5f687c;--acc:#2d5bd0;--r:14px;--shadow:none;--glow:transparent}
+[data-theme=dark]{--bg:#0d111b;--surface:#141926;--surface2:#1a2030;--line:#262e42;--ink:#eaeef7;--soft:#9aa5bd;--acc:#6b9bff;--shadow:none;--glow:transparent}
+body{font-size:16px;line-height:1.6}
+.aura{display:none}
+main{max-width:1040px;padding:28px 20px 64px}
+h2{font-size:18px}
+/* top bar and tabs */
+.top{background:var(--bg);border-bottom:1px solid var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+.nav a{border-radius:8px;font-size:15px;padding:9px 12px}
+.nav a.on{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc);border-radius:0}
+.nav a:hover{background:transparent;color:var(--ink)}
+@media (min-width:761px){.nav .ico{display:none}}
+.subnav{background:transparent;border:0;padding:0;margin-top:14px;gap:6px}
+.subnav a{border-radius:99px;padding:7px 16px;border:1px solid var(--line);background:var(--surface)}
+.subnav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:none}
+/* cards: flat, roomy, no decoration */
+.card{box-shadow:none;border-radius:var(--r);padding:26px;border-color:var(--line)}
+.card::before{display:none}
+.card:hover{border-color:var(--line)}
+.card-head{margin-bottom:18px}.card-head h2{font-size:18px;font-weight:700}
+.badge{display:none!important}
+.help-q{opacity:.35;transition:opacity .2s}.card-head:hover .help-q,.help-q:focus-visible,body.explaining .help-q{opacity:1}
+.grid{gap:20px;margin-top:20px}
+.sect{margin-top:38px}.sect h2{font-size:21px}
+/* numbers: open rows, not boxes in boxes */
+.results .tiles,.tiles{gap:0}
+.tile{background:transparent;border:0;border-left:1px solid var(--line);border-radius:0;padding:6px 20px;min-height:0}
+.tile:hover{transform:none;border-color:var(--line);background:var(--surface2)}
+.results .tiles .tile:first-child,.tiles .tile:first-child{border-left:0;padding-left:0}
+.tile small{font-size:13.5px;color:var(--soft)}.tile b{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.card .tile svg.donut{display:none}
+.card .spark{height:28px}
+@media (max-width:760px){.tile{border-left:0;border-top:1px solid var(--line);padding:14px 0}.tiles .tile:nth-child(-n+2){border-top:0}.tile:first-child{padding-left:0}}
+/* the headline card */
+.hero{background:var(--surface);border:1px solid var(--line);box-shadow:none;padding:34px;gap:34px;border-radius:18px}
+.hero::after{display:none}
+.hero h1{font-size:clamp(24px,3vw,34px);font-weight:700}
+.hero-actions .btn{padding:11px 20px}
+/* buttons and chips: calm */
+.btn{border-radius:10px;box-shadow:none}.btn:hover{transform:none;box-shadow:none;filter:brightness(1.08)}
+.btn.ghost{background:var(--surface)}
+.chip,.badge-chip{border-radius:99px}
+/* bars and lists */
+.bar-track{height:8px}.bar-row{padding:10px 0}
+.list>*{border-radius:10px}
+.banner{font-size:14.5px}
+.foot{color:var(--soft);padding:28px 16px}
+/* motion: quiet */
+.reveal{animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.grid.duo>.card.focus{justify-content:flex-start}
+.list>*{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.list>*:last-child{border-bottom:0}
+.list>*:hover{background:var(--surface2)}
+.banner{border:1px solid var(--line);border-left:1px solid var(--line);background:var(--surface2);border-radius:12px}
+.hero-ring .ring{filter:none}
+.facts>div{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}.facts>div:last-child{border-bottom:0}
+@media (max-width:760px){
+  body{font-size:15.5px}
+  main{padding:14px 14px 90px}
+  .card{padding:18px}.card-head{margin-bottom:12px}
+  .hero{padding:20px 18px;gap:16px}
+  .grid{gap:14px;margin-top:14px}
+  .nav a{padding:6px 2px;font-size:11.5px;flex:1 1 0;min-width:0;justify-content:center}
+  .nav a.on{box-shadow:inset 0 2px 0 var(--acc)}
+  .tile{padding:10px 0}.tile b{font-size:24px}
+  .sect{margin-top:26px}.sect h2{font-size:19px}
+}
+/* less wording: explanations live behind the ? icons and clicks, not on the page */
+:is(.view-home,.view-insights,.view-playbook,.view-behaviour,.view-lab,.view-challenge,.view-reports,.view-trades,.view-calendar,.view-trade,.view-day) .note{display:none}
+.hero .meaning,.baseline,.period-bar>span,.coach small:not(:empty):not(.keep){opacity:.85}
+.hero .meaning,.baseline,.period-bar>span{display:none}
+.period-bar{justify-content:flex-end;margin-top:22px}
