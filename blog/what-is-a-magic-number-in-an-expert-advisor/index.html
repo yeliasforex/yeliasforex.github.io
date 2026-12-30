@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is a Magic Number in an Expert Advisor? | GoldTriEngine</title>
+<meta name="description" content="A magic number is how an EA tells its own trades apart from yours. Learn why it matters when you run two robots or trade by hand on the same account.">
+<link rel="canonical" href="https://goldtriengine.com/blog/what-is-a-magic-number-in-an-expert-advisor/">
+<meta name="author" content="Yelias">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GoldTriEngine">
+<meta property="og:title" content="What Is a Magic Number in an Expert Advisor? | GoldTriEngine">
+<meta property="og:description" content="A magic number is how an EA tells its own trades apart from yours. Learn why it matters when you run two robots or trade by hand on the same account.">
+<meta property="og:url" content="https://goldtriengine.com/blog/what-is-a-magic-number-in-an-expert-advisor/">
+<meta property="og:image" content="https://goldtriengine.com/blog/img/what-is-a-magic-number-in-an-expert-advisor.png?v=20261108">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is a Magic Number in an Expert Advisor? | GoldTriEngine">
+<meta name="twitter:description" content="A magic number is how an EA tells its own trades apart from yours. Learn why it matters when you run two robots or trade by hand on the same account.">
+<meta name="twitter:image" content="https://goldtriengine.com/blog/img/what-is-a-magic-number-in-an-expert-advisor.png?v=20261108">
+<link rel="alternate" type="application/rss+xml" title="GoldTriEngine blog" href="/blog/feed.xml">
+
+
+<meta name="theme-color" content="#F4F6FB">
+<meta property="og:site_name" content="GoldTriEngine">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/style.css?v=20261101m2">
+<link rel="stylesheet" href="/wow.css?v=20261101m2">
+<link rel="stylesheet" href="/theme.css?v=20261021app5">
+<link rel="stylesheet" href="/blog.css?v=20261108bl4">
+<link rel="stylesheet" href="/blog-pro.css?v=20261108bl4">
+<script src="/theme.js?v=20261130saf"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GoldTriEngine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script src="/pwa.js?v=20261130ln" defer></script><script src="/track.js?v=20261021app5" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+
+<link rel="stylesheet" href="/pub-ds.css?v=12">
+<link rel="stylesheet" href="/pub-tone.css?v=2">
+<link rel="stylesheet" href="/pub-premium.css?v=7">
+<link rel="stylesheet" href="/pub-wow.css?v=36">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"What Is a Magic Number in an Expert Advisor?","description":"A magic number is how an EA tells its own trades apart from yours. Learn why it matters when you run two robots or trade by hand on the same account.","image":["https://goldtriengine.com/blog/img/what-is-a-magic-number-in-an-expert-advisor.png"],"datePublished":"2026-12-30","dateModified":"2026-12-30","author":{"@type":"Person","name":"Yelias"},"publisher":{"@type":"Organization","name":"GoldTriEngine","logo":{"@type":"ImageObject","url":"https://goldtriengine.com/icon-192.png"}},"mainEntityOfPage":"https://goldtriengine.com/blog/what-is-a-magic-number-in-an-expert-advisor/","articleSection":"EA Education","wordCount":417,"inLanguage":"en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://goldtriengine.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://goldtriengine.com/blog/"},{"@type":"ListItem","position":3,"name":"EA Education","item":"https://goldtriengine.com/blog/category/ea-education/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the magic number the same as the order number?","acceptedAnswer":{"@type":"Answer","text":"No. The order or ticket number is assigned by the server to one order. The magic number is chosen by the EA and shared by all its orders."}},{"@type":"Question","name":"What happens if two EAs use the same number?","acceptedAnswer":{"@type":"Answer","text":"They may manage or close each other's positions. Give each one a unique number."}},{"@type":"Question","name":"Does a manual trade have a magic number?","acceptedAnswer":{"@type":"Answer","text":"Manual trades usually carry zero."}},{"@type":"Question","name":"How do I see a trade's magic number?","acceptedAnswer":{"@type":"Answer","text":"Check the order or position details in the terminal, or add the column if your build offers it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/index.html" aria-label="GoldTriEngine home"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span></span><span></span></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/index.html#account">Live account</a><a href="/index.html#how">How it works</a><a href="/index.html#backtest">Backtest</a><a href="/free-backtest.html">Free EA</a><a href="/index.html#journal">Free journal <span style="font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:linear-gradient(135deg,#22D3EE,#7C5CF5);color:#fff;vertical-align:2px">NEW</span></a><a href="/pricing.html">Pricing</a><a href="/guide.html">Guide</a><a href="/blog/">Blog</a><a href="/faq.html">FAQ</a><a href="/contact.html">Contact</a><a href="/my-account.html">My account</a><a class="pill" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener"><span class="dot"></span>Watch live</a></nav>
+  </div>
+</header>
+<main id="main">
+<div class="bl-wrap"><header class="bl-head"><nav class="bl-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/blog/">Blog</a> <span>/</span> <a href="/blog/category/ea-education/">EA Education</a> <span>/</span> <span>What Is a Magic Number in an Expert Advisor?</span></nav><a class="bl-chip" href="/blog/category/ea-education/"><i></i>EA Education</a><h1>What Is a Magic Number in an Expert Advisor?</h1><p class="bl-answer">A magic number is a whole number an Expert Advisor attaches to every order it sends. The EA uses it to find and manage only its own trades. If two robots share a number, or you change it while trades are open, the EA can lose track of them.</p><div class="bl-meta"><span><b>Yelias</b></span><span>Published 30 December 2026</span><span>2 min read</span></div></header><div class="bl-grid"><article class="bl-body"><h2 id="how-it-works">How it works</h2>
+<p>When an EA opens a trade it stamps the order with its chosen number. Later, when it checks open positions, it looks only for that number. Trades you open by hand carry zero, so a well-built EA ignores them.</p>
+<h2 id="when-it-matters">When it matters</h2>
+<ul><li><strong>Two robots on one account.</strong> Each needs its own number, or one may close or move the other&#x27;s trades.</li><li><strong>The same robot on two charts.</strong> Use a different number on each chart.</li><li><strong>Changing settings mid-trade.</strong> A new number means the EA no longer recognises old positions, so they may be left without management.</li><li><strong>Manual trading.</strong> Hand trades usually have no number, so the EA leaves them alone. Check the seller&#x27;s rules.</li></ul>
+<h2 id="a-simple-example">A simple example</h2>
+<div class="bl-tw"><table><thead><tr><th>Chart</th><th>Magic number</th><th>Sees which trades</th></tr></thead><tbody><tr><td class="">Robot A on gold</td><td class="">1001</td><td class="">Only orders stamped 1001</td></tr><tr><td class="">Robot B on gold</td><td class="">1002</td><td class="">Only orders stamped 1002</td></tr><tr><td class="">Your hand trade</td><td class="">0</td><td class="">Neither robot</td></tr></tbody></table></div><figcaption>Made-up numbers to show the idea.</figcaption>
+<h2 id="good-habits">Good habits</h2>
+<ol class="bl-steps"><li>Write down the number each robot uses.</li><li>Never change it while it has open trades.</li><li>After restarting the terminal, confirm in the Trade tab and the Experts tab that the EA found its positions.</li><li>When testing, use a demo account to see how it treats your manual trades.</li></ol>
+<p>If you run several robots, keep a short table of numbers, symbols and timeframes. It saves hours when something looks wrong and makes it much easier to ask for help. Some EAs set the number automatically; the documentation should say.</p>
+<h2 id="troubleshooting-with-it">Troubleshooting with it</h2>
+<p>When a robot seems to ignore an open trade, the magic number is the first thing to check. Open the Trade tab, add the Magic column or look at the order details, and compare it with the number in the EA settings. If they differ, the position is invisible to the EA, so it will not move the stop or close it. This often happens after reinstalling, copying settings between computers or running a second copy for testing. Restore the original number, then watch the Experts tab to confirm the EA found the position. On a netting account, a manual trade in the same symbol changes the combined position, which can confuse a robot even when the numbers look right.</p>
+<ul><li>Compare the order&#x27;s number with the settings.</li><li>Restore the old number if it changed.</li><li>Avoid manual trades on the same symbol on netting accounts.</li></ul>
+<aside class="bl-call warn"><b class="t">A silent failure</b><p>A duplicated magic number does not throw an error. It just makes the robots interfere. Check it first when behaviour looks strange.</p></aside><h2 id="faq">Frequently asked questions</h2><div class="bl-faq"><details><summary>Is the magic number the same as the order number?</summary><p>No. The order or ticket number is assigned by the server to one order. The magic number is chosen by the EA and shared by all its orders.</p></details><details><summary>What happens if two EAs use the same number?</summary><p>They may manage or close each other&#x27;s positions. Give each one a unique number.</p></details><details><summary>Does a manual trade have a magic number?</summary><p>Manual trades usually carry zero.</p></details><details><summary>How do I see a trade&#x27;s magic number?</summary><p>Check the order or position details in the terminal, or add the column if your build offers it.</p></details></div><h2 id="sources">Sources and method</h2><ul class="bl-src"><li>General market conventions and MetaTrader 5 behaviour. Brokers differ in server time, contract size, hours and rules, so check your own broker. Examples use made-up or formula-computed numbers and are education, not advice.</li></ul><div class="bl-author"><div class="av">Y</div><p><b>Yelias</b>, GoldTriEngine. We trade gold with an automated EA and publish every trade in public. Everything here is built from that live data. <a href="/index.html#account">See the live account</a> or <a href="/pricing.html">the EA</a>.</p></div><div class="bl-disc"><b>Not financial advice.</b> This is education and research, not a recommendation to buy or sell anything. Trading gold and CFDs carries a high risk of loss, and past results, back-tests and forecasts do not guarantee future results. Read our <a href="/risk.html">risk disclaimer</a>. Numbers in this article are computed by our own software from our own price data and trading account; drafting is assisted by AI. Written under the name Yelias.</div></article><aside class="bl-aside"><nav class="bl-toc" aria-label="On this page"><b>On this page</b><a href="#how-it-works">How it works</a><a href="#when-it-matters">When it matters</a><a href="#a-simple-example">A simple example</a><a href="#good-habits">Good habits</a><a href="#troubleshooting-with-it">Troubleshooting with it</a><a href="#faq">Frequently asked questions</a><a href="#sources">Sources and method</a></nav><div class="bl-side-cta"><p>Watch the same EA trade gold live, 24/5, with every entry and exit explained.</p><a class="btn primary" href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Watch live</a></div></aside></div></div><div class="bl-wrap"><section class="bl-related"><h2>Keep reading</h2><div class="bl-cards"><a class="bl-card" href="/blog/correlation-and-overexposure-when-two-trades-are-one/"><span class="bl-chip"><i></i>Risk &amp; Money</span><h3>Correlation and Overexposure: When Two Trades Are Really One</h3><p>Two trades that move together carry the risk of one big trade. Learn how correlated positions and several robots on the same market can double your real risk.</p><div class="bl-meta"><span>11 Dec 2026</span><span>2 min read</span></div></a><a class="bl-card" href="/blog/how-to-install-an-expert-advisor-on-metatrader-5-step-by-step/"><span class="bl-chip"><i></i>EA Education</span><h3>How to Install an Expert Advisor (EA) on MetaTrader 5, Step by Step</h3><p>Copy the EA file, refresh the Navigator, attach it to a gold chart and switch on Algo Trading. A clear step-by-step guide with the mistakes to avoid.</p><div class="bl-meta"><span>26 Nov 2026</span><span>2 min read</span></div></a></div></section></div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/./"><span class="logo" role="img" aria-label="GoldTriEngine logo"></span>GoldTriEngine</a>
+        <p style="margin:16px 0 0;max-width:30ch">A gold (XAUUSD) Expert Advisor for MetaTrader 5, trading live in public, 24/5.</p>
+      </div>
+      <div><h4>Watch</h4><ul><li><a href="https://www.youtube.com/@GoldTriEngine/live" rel="noopener">Live stream</a></li><li><a href="https://www.youtube.com/@GoldTriEngine" rel="noopener">YouTube channel</a></li><li><a href="https://www.tiktok.com/@goldtriengine" rel="noopener">TikTok</a></li></ul></div>
+      <div><h4>Community</h4><ul><li><a href="https://t.me/+l7QyD_fRy25mNWJl" rel="noopener">Telegram channel</a></li><li><a href="/contact.html">Contact &amp; support</a></li><li><a href="/stream-bot.html">Stream software</a></li><li><a href="https://t.me/GoldTriEngine_Support" rel="noopener">Support</a></li><li><a href="https://www.myfxbook.com/portfolio/goldtriengine/12235544" rel="noopener">Myfxbook</a></li></ul></div>
+      <div><h4>Site</h4><ul><li><a href="/pricing.html">Pricing</a></li><li><a href="/free-mt5-trading-journal.html">Free MT5 trading journal</a></li><li><a href="/partners.html">Partners</a></li><li><a href="/blog/">Blog &amp; Academy</a></li><li><a href="/guide.html">How to judge a gold EA</a></li><li><a href="/gold-ea-mt5.html">Gold EA for MT5</a></li><li><a href="/best-gold-ea-mt5.html">Best gold EA? 10 checks</a></li><li><a href="/goldtriengine-review.html">Review: is it legit?</a></li><li><a href="/fusion-markets-ic-markets-gold-ea.html">Fusion and IC Markets</a></li><li><a href="/faq.html">FAQ</a></li><li><a href="/privacy.html">Privacy</a></li><li><a href="/apps.html">Get the app</a></li><li><a href="/terms.html">Terms</a></li><li><a href="/llms.txt">llms.txt</a></li></ul></div>
+    </div>
+    <p class="risk">© 2026 GoldTriEngine · Built by Yelias · Contact: <a href="/contact.html">contact page</a> or Telegram <a href="https://t.me/GoldTriEngine_Support">@GoldTriEngine_Support</a><br>
+    Trading involves substantial risk of loss. Nothing on this site is financial advice, a trade signal or a promise of profit. Backtest results are simulated, and past results do not guarantee future results. Broker links on this site are affiliate links. The stream's voice host is AI-generated.</p>
+  </div>
+</footer>
+<a class="fab" href="https://t.me/GoldTriEngine_Support" rel="noopener" aria-label="Message GoldTriEngine on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.3 2.9 11.5c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.1.9.8.9.5 0 .7-.2 1-.5l2.3-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM8.9 14.1l9.8-6.2c.5-.3.9-.1.5.2l-8.4 7.6-.3 3.5z"/></svg><span>Contact us</span></a>
+<script src="/site.js?v=20261021app5" defer></script><script src="/pwnav.js?v=20261130ln" defer></script><script src="/growth.js?v=20261206jr" defer></script>
+<script src="/wow.js?v=20261130ln" defer></script>
+<script src="/chat.js?v=20261130ln" defer></script>
+<script src="/pub-ds-page.js?v=3" defer></script><script src="/partner-track.js?v=20261102p1" defer></script><script src="/pub-wow.js?v=11" defer></script>
+<script src="/pub-social.js?v=2" defer></script><script src="/blog.js?v=20261108bl4" defer></script>
+<script src="/blog-pro.js?v=20261108bl4" defer></script>
+</body>
+</html>
